@@ -8,15 +8,16 @@ The landing page is composed in layers:
 - `frontend/src/pages/LandingPage.tsx` arranges the existing `Header`, the page's
   sections, and the existing `Footer`.
 - `frontend/src/components/hero-section.tsx` owns only the landing-page hero.
-- `frontend/src/components/sub-hero-section.tsx` owns the featured jacket row
-  directly below the hero.
 - `frontend/src/components/category-section.tsx` owns the category cards below
-  the sub-hero.
+  the hero.
 - `frontend/src/components/product-section.tsx` displays up to six latest active
   products in a responsive card grid, using the public products API.
 - `frontend/src/components/collection-banner.tsx` displays the plaid collection
   banner directly below the landing-page products, with separate desktop and
   mobile image assets and a centered promotional message and shop link.
+- `frontend/src/components/featured-collections.tsx` owns the five-card featured
+  collection mosaic after the plaid collection banner, including the tall center
+  image.
 - `frontend/src/pages/ProductPage.tsx` displays active product details at
   `/product/:slug`, including its image gallery, variant availability, pricing,
   and care information. The details column stays sticky beside the gallery on
@@ -47,13 +48,14 @@ shows a standing model in a plaid overshirt. The implementation uses the supplie
 file rather than substituting a different image; the surrounding layout and crop
 are responsive.
 
-The sub-hero row uses the two supplied 1200x750 WebP jacket images in equal
-16:10 cards, followed by a matching text-and-action card. Tailwind responsive grid
-utilities arrange the cards in one, two, or three columns depending on viewport.
-
 The category section uses the three supplied category WebP assets in portrait
 cards with centered labels and item counts. Tailwind utilities handle the card
 grid, image crop, overlays, and responsive layout.
+
+The featured-collections section follows the plaid collection banner and uses
+five supplied WebP images in a responsive mosaic. On desktop, two stacked cards
+flank a portrait center card; smaller screens stack the cards and preserve the
+center image's portrait crop.
 
 ## Admin dashboard
 

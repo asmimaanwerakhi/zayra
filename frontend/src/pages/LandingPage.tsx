@@ -2,9 +2,9 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import CategorySection from '../components/category-section'
 import CollectionBanner from '../components/collection-banner'
+import FeaturedCollections from '../components/featured-collections'
 import HeroSection from '../components/hero-section'
 import ProductSection from '../components/product-section'
-import SubHeroSection from '../components/sub-hero-section'
 
 export default function LandingPage() {
   return (
@@ -12,10 +12,10 @@ export default function LandingPage() {
       <Header />
       <main className="flex-1">
         <HeroSection />
-        <SubHeroSection />
         <CategorySection />
         <ProductSection />
         <CollectionBanner />
+        <FeaturedCollections />
       </main>
       <Footer />
     </div>
