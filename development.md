@@ -26,10 +26,10 @@ The landing page is composed in layers:
 - `frontend/src/components/hero-section.css` contains the initial hero styling;
   new frontend styling should use Tailwind utilities instead.
 - `frontend/src/components/Header.tsx` and `Footer.tsx` remain the owners of their
-  respective shared site sections. The header uses the same max-width and
-  responsive horizontal gutters as the landing hero so the logo aligns with
-  the hero's left edge. The footer follows the same content width and gutters
-  for consistent alignment across the landing page.
+  respective shared site sections. The header uses a centered text wordmark,
+  utility links, a retained search/category row, and a menu drawer that reuses
+  the footer's navigation and social-link data from
+  `frontend/src/lib/site-navigation.ts`.
 
 ## Current hero implementation
 

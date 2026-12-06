@@ -1,83 +1,133 @@
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import loginIcon from '../assets/header-icons/login.png'
 import bagIcon from '../assets/header-icons/shopping-bag-cart-icon.png'
 import searchIcon from '../assets/header-icons/search-interface-symbol.png'
-import { Link } from 'react-router-dom'
+import { footerColumns, socialLinks } from '../lib/site-navigation'
 
 const topLinks = ['About Us', 'Blog', 'FAQ']
-const categoryLinks = ['Clothing', 'New Arrivals', 'Sales', 'Men', 'Women', "Kid's", 'Brand', 'Shopping']
+const categoryLinks = [
+  'Clothing',
+  'New Arrivals',
+  'Sales',
+  'Men',
+  'Women',
+  "Kid's",
+  'Brand',
+  'Shopping',
+]
 
 export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  function closeMenu() {
+    setIsMenuOpen(false)
+  }
+
   return (
-    <header className="w-full bg-[#f4f4f4] text-[#1b1d38]">
-      <div>
-        <div className="mx-auto flex h-[68px] max-w-[1600px] items-center justify-between px-[clamp(16px,2.75vw,40px)]">
-          <a href="#" aria-label="Zayra home" className="flex items-center">
-            <img
-              src="/zayra-logo.svg"
-              alt="Zayra"
-              className="h-[58px] w-[88px] object-contain"
-            />
-          </a>
+    <header className="relative z-50 w-full bg-[#f4f4f4] text-[#1b1d38]">
+      <div className="mx-auto grid h-[76px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-[clamp(16px,2.75vw,40px)]">
+        <button
+          aria-controls="site-menu"
+          aria-expanded={isMenuOpen}
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          className="flex h-10 w-10 items-center justify-center justify-self-start rounded-full transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          type="button"
+        >
+          {isMenuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+        </button>
 
-          <nav aria-label="Utility navigation" className="flex items-center gap-8">
-            <div className="hidden items-center gap-8 md:flex">
-              {topLinks.map((link) => (
-                <a key={link} href="#" className="text-[12px] font-medium hover:text-black">
-                  {link}
-                </a>
-              ))}
-            </div>
+        <Link
+          aria-label="Zayra home"
+          className="text-xl font-semibold tracking-[-0.06em] text-neutral-950 sm:text-2xl"
+          onClick={closeMenu}
+          to="/"
+        >
+          ZAYRA
+        </Link>
 
-            <div className="flex items-center gap-3">
-              <Link to="/admin/login" aria-label="Admin login" className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full bg-white">
-                <img src={loginIcon} alt="" className="h-[20px] w-[20px] object-contain" />
-              </Link>
-              <button type="button" aria-label="Shopping bag" className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full bg-white">
-                <img src={bagIcon} alt="" className="h-[20px] w-[20px] object-contain" />
-              </button>
-            </div>
-          </nav>
-        </div>
+        <nav
+          aria-label="Utility navigation"
+          className="flex items-center justify-self-end gap-3 sm:gap-5 md:gap-8"
+        >
+          <div className="hidden items-center gap-6 md:flex lg:gap-8">
+            {topLinks.map((link) => (
+              <a
+                className="text-[12px] font-medium hover:text-black"
+                href="#"
+                key={link}
+              >
+                {link}
+              </a>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              aria-label="Admin login"
+              className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-white"
+              onClick={closeMenu}
+              to="/admin/login"
+            >
+              <img alt="" className="h-[20px] w-[20px] object-contain" src={loginIcon} />
+            </Link>
+            <button
+              aria-label="Shopping bag"
+              className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-white"
+              type="button"
+            >
+              <img alt="" className="h-[20px] w-[20px] object-contain" src={bagIcon} />
+            </button>
+          </div>
+        </nav>
       </div>
 
-      <div>
-        <div className="mx-auto flex h-[54px] max-w-[1600px] items-center px-[clamp(16px,2.75vw,40px)]">
-          <div className="relative mr-8 hidden w-[290px] shrink-0 items-center md:flex">
+      <div className="border-t border-stone-200/70">
+        <div className="mx-auto flex h-[54px] max-w-[1600px] items-center gap-4 px-[clamp(16px,2.75vw,40px)]">
+          <div className="relative hidden shrink-0 items-center lg:flex lg:w-[clamp(180px,22vw,340px)] xl:w-[clamp(280px,30vw,420px)]">
             <input
-              type="search"
-              placeholder="Search Cloth"
               aria-label="Search cloth"
               className="h-[38px] w-full rounded-full bg-white px-5 pr-11 text-[12px] text-[#1b1d38] outline-none"
+              placeholder="Search Cloth"
+              type="search"
             />
             <img
-              src={searchIcon}
               alt=""
               className="absolute right-4 h-[17px] w-[17px] object-contain"
+              src={searchIcon}
             />
           </div>
 
-          <nav aria-label="Categories" className="flex h-full flex-1 items-center justify-between gap-3 overflow-x-auto px-3">
+          <nav
+            aria-label="Categories"
+            className="flex h-full min-w-0 flex-1 items-center justify-between gap-2 overflow-x-auto"
+          >
             {categoryLinks.map((link) => (
               <a
-                key={link}
-                href="#"
-                className={`shrink-0 text-[13px] font-medium hover:text-black ${
+                className={`flex h-[38px] shrink-0 items-center justify-center rounded-full bg-white px-3 text-[11px] font-medium hover:text-black lg:px-4 lg:text-[13px] ${
                   link === 'Clothing'
-                    ? 'flex h-[38px] min-w-[136px] items-center justify-between rounded-full bg-white px-5'
-                    : 'flex h-[38px] items-center justify-center rounded-full bg-white px-5'
+                    ? 'min-w-[112px] justify-between lg:min-w-[136px]'
+                    : ''
                 }`}
+                href="#"
+                key={link}
               >
                 {link}
                 {link === 'Clothing' && (
                   <svg
-                    viewBox="0 0 20 20"
                     aria-hidden="true"
-                    className="ml-3 h-[14px] w-[14px]"
+                    className="ml-2 h-[14px] w-[14px]"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.8"
+                    viewBox="0 0 20 20"
                   >
-                    <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="m5 7.5 5 5 5-5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 )}
               </a>
@@ -85,6 +135,78 @@ export default function Header() {
           </nav>
         </div>
       </div>
+
+      {isMenuOpen && (
+        <div
+          className="absolute inset-x-0 top-full border-t border-stone-200 bg-white shadow-xl"
+          id="site-menu"
+        >
+          <div className="mx-auto max-w-[1600px] px-[clamp(16px,2.75vw,40px)] py-7 sm:py-9">
+            <nav
+              aria-label="Footer links"
+              className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 md:grid-cols-5 md:gap-8"
+            >
+              {footerColumns.map((column) => (
+                <section aria-labelledby={`menu-${column.title}`} key={column.title}>
+                  <h2
+                    className="text-sm font-semibold text-neutral-950"
+                    id={`menu-${column.title}`}
+                  >
+                    {column.title}
+                  </h2>
+                  <ul className="mt-3 space-y-2.5">
+                    {column.links.map((link) => (
+                      <li key={link}>
+                        <a
+                          className="text-sm text-neutral-600 transition hover:text-neutral-950"
+                          href="#"
+                          onClick={closeMenu}
+                        >
+                          {link}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+
+              <section aria-labelledby="menu-social-title">
+                <h2
+                  className="text-sm font-semibold text-neutral-950"
+                  id="menu-social-title"
+                >
+                  Follow Us
+                </h2>
+                <ul className="mt-3 space-y-2.5">
+                  {socialLinks.map((social) => (
+                    <li key={social.name}>
+                      <a
+                        aria-label={social.name}
+                        className="inline-flex items-center gap-2 text-sm text-neutral-600 transition hover:text-neutral-950"
+                        href="#"
+                        onClick={closeMenu}
+                      >
+                        <img alt="" className="h-4 w-4 object-contain" src={social.icon} />
+                        {social.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </nav>
+
+            <div className="mt-7 border-t border-stone-200 pt-4">
+              <a
+                className="text-sm text-neutral-600 transition hover:text-neutral-950"
+                href="#"
+                onClick={closeMenu}
+              >
+                Privacy Policy
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

@@ -1,28 +1,4 @@
-const footerColumns = [
-  {
-    title: 'About',
-    links: ['Company', 'Leadership', 'Press', 'Careers'],
-  },
-  {
-    title: 'Help',
-    links: ['Help Center', 'Support Team', 'Community', 'FAQs'],
-  },
-  {
-    title: 'Menu',
-    links: ['Men', 'Women', 'Children', 'Popular'],
-  },
-  {
-    title: 'Company',
-    links: ['About Zayra', 'Contact', 'News & Blogs'],
-  },
-]
-
-const socialLinks = [
-  { name: 'Facebook', icon: '/Social-icon/facebook.png' },
-  { name: 'Instagram', icon: '/Social-icon/instagram.png' },
-  { name: 'LinkedIn', icon: '/Social-icon/linkedin.png' },
-  { name: 'Twitter', icon: '/Social-icon/twitter.png' },
-]
+import { footerColumns, socialLinks } from '../lib/site-navigation'
 
 export default function Footer() {
   return (
@@ -30,11 +6,13 @@ export default function Footer() {
       <div className="mx-auto max-w-[1600px] px-[clamp(16px,2.75vw,40px)] py-6">
         <div className="grid grid-cols-1 gap-8 pb-8 md:grid-cols-[1.25fr_repeat(4,1fr)] md:gap-7">
           <div>
-            <img
-              src="/zayra-logo.svg"
-              alt="Zayra"
-              className="h-[58px] w-[88px] object-contain object-left"
-            />
+            <a
+              aria-label="Zayra home"
+              className="inline-block text-xl font-semibold tracking-[-0.06em] text-neutral-950"
+              href="#"
+            >
+              ZAYRA
+            </a>
             <p className="mt-3 max-w-[205px] text-[11px] leading-[18px] text-[#313650]">
               Seamless transactions, personalized
               <br className="hidden sm:block" />

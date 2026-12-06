@@ -23,7 +23,7 @@ const collections = [
     image: fullSetImage,
     imageAlt: 'Model wearing a coordinated plaid outfit',
     placement:
-      'aspect-[4/5] sm:col-span-2 sm:aspect-[2/1] md:col-start-2 md:row-start-1 md:row-span-2 md:aspect-auto',
+      'aspect-[4/5] sm:col-span-2 sm:aspect-[2/1] md:col-start-2 md:col-span-1 md:row-start-1 md:row-span-2 md:aspect-auto',
   },
   {
     name: 'Winter Collection Series',
