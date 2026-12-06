@@ -96,10 +96,11 @@ When changing the frontend origin, update the backend's `FRONTEND_URL` to match.
 
 The storefront has default metadata plus route-specific titles, descriptions,
 canonical URLs, Open Graph/Twitter tags, and structured data for products and
-FAQs. Admin routes are marked `noindex`. The backend serves a live
-`/sitemap.xml` containing the homepage, Company, Leadership, Press, Careers,
-About, Help Center, Support Team, Community, Contact, FAQ, and Privacy Policy
-pages, plus active products.
+FAQs and published blog articles. Admin routes are marked `noindex`. The
+backend serves a live `/sitemap.xml` containing the homepage, Company,
+Leadership, Press, Careers, About, Help Center, Support Team, Community,
+Contact, FAQ, and Privacy Policy pages, the blog index and published articles,
+plus active products.
 `/robots.txt` disallows admin and API paths. Product sitemap entries include
 their image URLs.
 
@@ -130,10 +131,13 @@ social previews.
   images with colors, and add size-chart images for stitched clothing.
 - Add fabric, fit, care instructions, model height/size, kids' age range, and
   homepage featured status.
+- Create or edit plain-text blog posts, save drafts, publish articles, and add
+  optional cover images.
 - Product and admin profile records are stored in MongoDB.
-- Images are uploaded by the backend to Cloudinary under `zayra/admin` and
-  `zayra/products`. Delivery URLs request automatic format and quality
-  (`f_auto,q_auto`). JPEG, PNG, and WebP uploads are limited to 8 MB per image.
+- Images are uploaded by the backend to Cloudinary under `zayra/admin`,
+  `zayra/products`, or `zayra/blog`. Delivery URLs request automatic format and
+  quality (`f_auto,q_auto`). JPEG, PNG, and WebP uploads are limited to 8 MB per
+  image.
 
 The backend exposes the following admin endpoints:
 
@@ -147,11 +151,19 @@ The backend exposes the following admin endpoints:
 | `GET` | `/api/admin/products` | List products (authenticated) |
 | `POST` | `/api/admin/products` | Create a product (authenticated multipart upload) |
 | `PATCH` | `/api/admin/products/:productId` | Update a product (authenticated multipart upload) |
+| `GET` | `/api/admin/blogs` | List blog posts (authenticated) |
+| `POST` | `/api/admin/blogs` | Create a blog post (authenticated multipart upload) |
+| `PATCH` | `/api/admin/blogs/:blogId` | Update a blog post (authenticated multipart upload) |
 
 Product creation sends a JSON `data` field, one to five `images` fields, and an
 optional `sizeChartImage` field. The `data` object includes product details,
 sections, tags, prices, size options, colors, and a stock entry for every
 size-color combination.
+
+Blog writes send a JSON `data` field with title, URL slug, excerpt, plain-text
+content, and draft/published status, plus an optional `coverImage` file.
+Published posts are available at `/blog/:slug`; only published articles are
+returned by `GET /api/blogs` and included in the sitemap.
 
 The public storefront endpoint `GET /api/products/latest` returns up to six
 recently added active products for the landing-page product section. Selecting

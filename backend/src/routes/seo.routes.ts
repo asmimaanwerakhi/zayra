@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { env } from "../config/env.js";
+import { Blog } from "../models/blog.model.js";
 import { Product } from "../models/product.model.js";
 
 const seoRouter = Router();
@@ -11,6 +12,13 @@ interface SitemapProduct {
   createdAt?: Date;
   imageUrl?: string;
   images?: { url: string }[];
+}
+
+interface SitemapBlog {
+  slug?: string;
+  updatedAt?: Date;
+  publishedAt?: Date;
+  coverImage?: { url?: string } | null;
 }
 
 function getSiteUrl(): string {
@@ -27,10 +35,19 @@ function escapeXml(value: string): string {
 }
 
 seoRouter.get("/sitemap.xml", async (_request, response) => {
-  const products = await Product.find({ status: "active" })
-    .select("slug updatedAt createdAt imageUrl images.url")
-    .sort({ updatedAt: -1 })
-    .lean<SitemapProduct[]>();
+  const [products, blogs] = await Promise.all([
+    Product.find({ status: "active" })
+      .select("slug updatedAt createdAt imageUrl images.url")
+      .sort({ updatedAt: -1 })
+      .lean<SitemapProduct[]>(),
+    Blog.find({
+      status: "published",
+      publishedAt: { $lte: new Date() },
+    })
+      .select("slug updatedAt publishedAt coverImage.url")
+      .sort({ publishedAt: -1 })
+      .lean<SitemapBlog[]>(),
+  ]);
 
   const siteUrl = getSiteUrl();
   const productEntries = products.map((product) => {
@@ -60,6 +77,23 @@ seoRouter.get("/sitemap.xml", async (_request, response) => {
       "</url>",
     ].join("");
   });
+  const blogEntries = blogs.map((blog) => {
+    const blogUrl = `${siteUrl}/blog/${encodeURIComponent(blog.slug ?? "")}`;
+    const lastModified = blog.updatedAt ?? blog.publishedAt;
+    const imageEntry = blog.coverImage?.url
+      ? `<image:image><image:loc>${escapeXml(blog.coverImage.url)}</image:loc></image:image>`
+      : "";
+
+    return [
+      "<url>",
+      `<loc>${escapeXml(blogUrl)}</loc>`,
+      lastModified
+        ? `<lastmod>${new Date(lastModified).toISOString()}</lastmod>`
+        : "",
+      imageEntry,
+      "</url>",
+    ].join("");
+  });
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -69,6 +103,7 @@ seoRouter.get("/sitemap.xml", async (_request, response) => {
     `<url><loc>${escapeXml(siteUrl)}/leadership</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/press</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/careers</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
+    `<url><loc>${escapeXml(siteUrl)}/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/about-us</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/help-center</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/support-team</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
@@ -76,6 +111,7 @@ seoRouter.get("/sitemap.xml", async (_request, response) => {
     `<url><loc>${escapeXml(siteUrl)}/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>`,
+    ...blogEntries,
     ...productEntries,
     "</urlset>",
   ].join("");

@@ -1,4 +1,5 @@
 import axios from 'axios'
+import type { BlogImage, BlogPost } from './blog-api'
 
 export const apiBaseUrl =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api'
@@ -12,6 +13,13 @@ export interface AdminProfile {
   email: string
   displayName: string | null
   avatarUrl: string | null
+}
+
+export interface AdminBlog extends BlogPost {
+  content: string
+  coverImage: BlogImage | null
+  publishedAt: string | null
+  status: 'draft' | 'published'
 }
 
 export interface AdminProduct {

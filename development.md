@@ -28,6 +28,12 @@ The landing page is composed in layers:
   and `CareersPage.tsx` provide company information, leadership status, press
   facts, and current hiring status without inventing legal details, people,
   media contacts, or job openings.
+- `frontend/src/pages/BlogPage.tsx` and `BlogPostPage.tsx` provide the public
+  `/blog` index and `/blog/:slug` article view. They read published posts from
+  the backend and render article text as escaped paragraphs, not raw HTML.
+- `frontend/src/components/admin/AdminBlogForm.tsx` and `AdminBlogList.tsx`
+  provide authenticated draft/publish and edit workflows in the admin
+  dashboard. Blog content is plain text; cover images are optional.
 - `frontend/src/components/hero-section.tsx` owns only the landing-page hero.
 - `frontend/src/components/category-section.tsx` owns the category cards below
   the hero.
@@ -117,9 +123,14 @@ behavior inside the section component; do not add a page-wide loading overlay.
   JSON-LD from its loaded product data. Admin routes are marked `noindex`.
 - `backend/src/routes/seo.routes.ts` serves `/sitemap.xml` with the homepage,
   `/about-us`, `/help-center`, `/support-team`, `/community`, `/contact`,
-  `/faq`, and `/privacy-policy`, plus active product slugs (including legacy
-  `product-<id>` slugs) and image URLs. `/robots.txt` disallows admin/API paths
-  and references the sitemap. Draft products are excluded.
+  `/faq`, `/privacy-policy`, `/blog`, published blog slugs, and active product
+  slugs (including legacy `product-<id>` slugs) and image URLs. `/robots.txt`
+  disallows admin/API paths and references the sitemap. Drafts are excluded.
+- `backend/src/routes/public-blogs.routes.ts` exposes published blog posts only.
+  `backend/src/routes/admin-blogs.routes.ts` protects admin list/create/update
+  operations, validates the post fields and slug, and stores the optional cover
+  image in Cloudinary's `zayra/blog` folder. Article content is plain text and
+  is never interpreted as HTML.
 - `backend/src/routes/contact.routes.ts` validates and rate-limits contact
   messages, rejects submissions with the honeypot field filled, and emails
   accepted messages using the configured SMTP service. The endpoint returns an
@@ -150,7 +161,7 @@ behavior inside the section component; do not add a page-wide loading overlay.
 - `frontend/src/pages/AdminLoginPage.tsx` handles the admin sign-in screen.
 - `frontend/src/pages/AdminDashboardPage.tsx` owns the authenticated dashboard
   shell, greeting/avatar, responsive product-card grid, product edit navigation,
-  and tab navigation.
+  blog management, and tab navigation.
 - `frontend/src/components/admin/ProfileSetupModal.tsx` requests the admin name
   and profile image after the first login when either is missing.
 - `frontend/src/components/admin/AdminProductForm.tsx` submits validated product
@@ -166,6 +177,14 @@ behavior inside the section component; do not add a page-wide loading overlay.
   `backend/src/routes/admin-products.routes.ts`. Credentials are read from
   backend environment variables, and protected routes use the HTTP-only session
   cookie. Keep admin credentials and Cloudinary secrets out of frontend code.
+- Blog documents are defined in `backend/src/models/blog.model.ts`; the
+  public list and detail endpoints are `GET /api/blogs` and
+  `GET /api/blogs/:slug`. Authenticated admin endpoints are
+  `GET /api/admin/blogs`, `POST /api/admin/blogs`, and
+  `PATCH /api/admin/blogs/:blogId`. Admin writes use multipart form data with a
+  JSON `data` field and an optional `coverImage`. Drafts stay private;
+  publishing sets `publishedAt`, and only published posts are returned publicly
+  or added to the sitemap.
 - `backend/src/models/product.model.ts` stores audience sections separately
   from product type, unique SKU/brand, price and sale fields, images, and
   size/color variants. Variant stock is tracked per size-color combination;

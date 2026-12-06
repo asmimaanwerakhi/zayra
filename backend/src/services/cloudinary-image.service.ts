@@ -1,6 +1,6 @@
 import { cloudinary } from "../config/cloudinary.js";
 
-type ImagePurpose = "profile" | "product";
+type ImagePurpose = "profile" | "product" | "blog";
 
 interface UploadedImage {
   publicId: string;
@@ -13,7 +13,14 @@ export async function uploadImage(
 ): Promise<UploadedImage> {
   const uploaded = await new Promise<{ public_id: string }>((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder: purpose === "profile" ? "zayra/admin" : "zayra/products" },
+      {
+        folder:
+          purpose === "profile"
+            ? "zayra/admin"
+            : purpose === "blog"
+              ? "zayra/blog"
+              : "zayra/products",
+      },
       (error, result) => {
         if (error) {
           reject(error);

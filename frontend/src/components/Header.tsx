@@ -58,7 +58,7 @@ export default function Header() {
         >
           <div className="hidden items-center gap-6 md:flex lg:gap-8">
             {topLinks.map((link) => (
-              link === 'About Us' || link === 'Contact' || link === 'FAQ' ? (
+              link === 'About Us' || link === 'Contact' || link === 'Blog' || link === 'FAQ' ? (
                 <Link
                   className="text-[12px] font-medium hover:text-black"
                   key={link}
@@ -68,7 +68,9 @@ export default function Header() {
                       ? '/about-us'
                       : link === 'Contact'
                         ? '/contact'
-                        : '/faq'
+                        : link === 'Blog'
+                          ? '/blog'
+                          : '/faq'
                   }
                 >
                   {link}

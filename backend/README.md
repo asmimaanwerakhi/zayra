@@ -23,10 +23,12 @@ and edited products receive a URL-safe slug based on their name and SKU; legacy
 products without a slug can be reached with `product-<id>`.
 `GET /api/products/:slug/recommended` returns up to three other active products
 for the product detail page.
+`GET /api/blogs` lists published blog posts and `GET /api/blogs/:slug` returns
+one published post. Draft posts are never exposed by the public endpoints.
 `GET /sitemap.xml` lists the storefront, the public `/company`, `/leadership`,
 `/press`, `/careers`, `/about-us`, `/contact`, `/help-center`, `/support-team`,
-`/community`, `/faq`, and `/privacy-policy` pages, and active product pages,
-including product image URLs.
+`/community`, `/faq`, `/privacy-policy`, and `/blog` pages, published blog
+articles, and active product pages, including image URLs.
 `GET /robots.txt` disallows admin and API paths and points crawlers to the
 sitemap. Both use `FRONTEND_URL` for the public storefront origin.
 `POST /api/contact` sends validated storefront enquiries to the configured
@@ -56,6 +58,11 @@ must remain in the backend environment.
 - `PATCH /api/admin/products/:productId` — update an existing product. Existing
   gallery and size-chart images are retained unless replacement files are
   submitted.
+- `GET /api/admin/blogs` — list all blog posts, including drafts.
+- `POST /api/admin/blogs` — create a draft or published post (multipart form
+  with a JSON `data` field and an optional `coverImage` field).
+- `PATCH /api/admin/blogs/:blogId` — edit a post; existing cover images are
+  retained unless a replacement is uploaded.
 
 Profile and product images are uploaded by the API to Cloudinary. The original
 upload is retained there; the returned delivery URL requests automatic format
@@ -64,3 +71,6 @@ and WebP files are accepted up to 8 MB each. Product records include separate
 audience sections and product type, SKU and brand, pricing and sale metadata,
 size/color variants with per-variant stock, gallery images, and optional care
 and size-chart details.
+Blog posts store plain-text content, a unique URL slug, summary, publishing
+status and timestamps in MongoDB. Optional covers are stored in Cloudinary under
+`zayra/blog`. Public article pages render content as text, never raw HTML.

@@ -7,7 +7,7 @@ interface SeoHeadProps {
   title: string
   description: string
   image?: string
-  type?: 'website' | 'product'
+  type?: 'website' | 'product' | 'article'
   noindex?: boolean
   structuredData?: unknown
 }

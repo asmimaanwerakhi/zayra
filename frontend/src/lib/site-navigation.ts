@@ -28,6 +28,7 @@ export const footerLinkRoutes: Record<string, string> = {
   FAQs: '/faq',
   'About Zayra': '/about-us',
   Contact: '/contact',
+  'News & Blogs': '/blog',
 }
 
 export const socialLinks = [
