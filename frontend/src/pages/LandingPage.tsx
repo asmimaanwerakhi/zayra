@@ -2,6 +2,7 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import CategorySection from '../components/category-section'
 import HeroSection from '../components/hero-section'
+import ProductSection from '../components/product-section'
 import SubHeroSection from '../components/sub-hero-section'
 
 export default function LandingPage() {
@@ -12,6 +13,7 @@ export default function LandingPage() {
         <HeroSection />
         <SubHeroSection />
         <CategorySection />
+        <ProductSection />
       </main>
       <Footer />
     </div>

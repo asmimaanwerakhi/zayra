@@ -7,6 +7,7 @@ import { env } from "./config/env.js";
 import { adminAuthRouter } from "./routes/admin-auth.routes.js";
 import { adminProductsRouter } from "./routes/admin-products.routes.js";
 import { healthRouter } from "./routes/health.routes.js";
+import { publicProductsRouter } from "./routes/public-products.routes.js";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
 app.use("/api/health", healthRouter);
+app.use("/api/products", publicProductsRouter);
 app.use("/api/admin/auth", adminAuthRouter);
 app.use("/api/admin/products", adminProductsRouter);
 

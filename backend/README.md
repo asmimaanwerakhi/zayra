@@ -16,6 +16,8 @@
 - `npm start` runs the compiled API.
 
 The API health endpoint is `GET /api/health`.
+The public storefront endpoint `GET /api/products/latest` returns up to six
+recent active products and excludes admin-only cost data.
 
 ## Admin API
 

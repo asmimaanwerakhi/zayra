@@ -123,6 +123,10 @@ optional `sizeChartImage` field. The `data` object includes product details,
 sections, tags, prices, size options, colors, and a stock entry for every
 size-color combination.
 
+The public storefront endpoint `GET /api/products/latest` returns up to six
+recently added active products for the landing-page product section. Products
+saved as drafts are only visible in the admin area.
+
 ## Useful Commands
 
 Run these commands from their respective package directories:
