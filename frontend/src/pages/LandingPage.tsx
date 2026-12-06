@@ -1,0 +1,19 @@
+import Footer from '../components/Footer'
+import Header from '../components/Header'
+import CategorySection from '../components/category-section'
+import HeroSection from '../components/hero-section'
+import SubHeroSection from '../components/sub-hero-section'
+
+export default function LandingPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-[#f4f4f4]">
+      <Header />
+      <main className="flex-1">
+        <HeroSection />
+        <SubHeroSection />
+        <CategorySection />
+      </main>
+      <Footer />
+    </div>
+  )
+}
