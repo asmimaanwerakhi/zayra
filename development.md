@@ -7,6 +7,9 @@ The landing page is composed in layers:
 - `frontend/src/App.tsx` mounts the selected page and stays intentionally small.
 - `frontend/src/pages/LandingPage.tsx` arranges the existing `Header`, the page's
   sections, and the existing `Footer`.
+- `frontend/src/pages/AboutUsPage.tsx` owns the public `/about-us` page, its
+  brand/product overview, honest policy/contact status, and one-time scroll
+  reveals. Its links are wired from the header and footer.
 - `frontend/src/components/hero-section.tsx` owns only the landing-page hero.
 - `frontend/src/components/category-section.tsx` owns the category cards below
   the hero.
@@ -95,9 +98,13 @@ behavior inside the section component; do not add a page-wide loading overlay.
   landing page adds WebSite structured data; the product page adds Product/Offer
   JSON-LD from its loaded product data. Admin routes are marked `noindex`.
 - `backend/src/routes/seo.routes.ts` serves `/sitemap.xml` with the homepage and
-  active product slugs (including legacy `product-<id>` slugs) and image URLs.
-  `/robots.txt` disallows admin/API paths and references the sitemap. Draft
-  products are excluded.
+  `/about-us`, plus active product slugs (including legacy `product-<id>`
+  slugs) and image URLs. `/robots.txt` disallows admin/API paths and references
+  the sitemap. Draft products are excluded.
+- The About page uses existing fashion assets and avoids inventing a founder
+  story, team profiles, suppliers, delivery promises, return terms, payment
+  methods, or contact/social URLs. Replace its transparent pending-details copy
+  when verified brand information is available.
 - The Vite development server proxies `/sitemap.xml` and `/robots.txt` to the
   backend. For production, set backend `FRONTEND_URL` and frontend
   `VITE_SITE_URL` to the public storefront origin, then route the storefront's

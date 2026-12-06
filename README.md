@@ -1,9 +1,9 @@
 # Zayra
 
 Zayra is a fashion e-commerce project with a React storefront and an Express API.
-The storefront currently includes a landing page with hero, featured collection,
-and category sections. The admin area supports sign-in, profile setup, and
-product creation with MongoDB and Cloudinary.
+The storefront includes a landing page with hero, category, product, and
+collection sections, plus a public About page. The admin area supports
+sign-in, profile setup, and product creation with MongoDB and Cloudinary.
 
 ## Tech Stack
 
@@ -76,7 +76,7 @@ npm run dev
 
 Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
 Use the account icon on the right side of the header or visit
-`/admin/login` to sign in.
+`/about-us` to read about the brand, and `/admin/login` to sign in.
 
 The frontend API base URL defaults to `http://localhost:5000/api`. To change it,
 set `VITE_API_BASE_URL` in a frontend environment file, for example:

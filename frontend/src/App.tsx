@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import SeoHead from './components/SeoHead'
+import AboutUsPage from './pages/AboutUsPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import AdminLoginPage from './pages/AdminLoginPage'
 import LandingPage from './pages/LandingPage'
@@ -24,6 +25,7 @@ function App() {
       <AdminRouteSeo />
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/about-us" element={<AboutUsPage />} />
         <Route path="/product/:slug" element={<ProductPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/admin/*" element={<AdminDashboardPage />} />

@@ -54,13 +54,24 @@ export default function Header() {
         >
           <div className="hidden items-center gap-6 md:flex lg:gap-8">
             {topLinks.map((link) => (
-              <a
-                className="text-[12px] font-medium hover:text-black"
-                href="#"
-                key={link}
-              >
-                {link}
-              </a>
+              link === 'About Us' ? (
+                <Link
+                  className="text-[12px] font-medium hover:text-black"
+                  key={link}
+                  onClick={closeMenu}
+                  to="/about-us"
+                >
+                  {link}
+                </Link>
+              ) : (
+                <a
+                  className="text-[12px] font-medium hover:text-black"
+                  href="#"
+                  key={link}
+                >
+                  {link}
+                </a>
+              )
             ))}
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
@@ -157,13 +168,23 @@ export default function Header() {
                   <ul className="mt-3 space-y-2.5">
                     {column.links.map((link) => (
                       <li key={link}>
-                        <a
-                          className="text-sm text-neutral-600 transition hover:text-neutral-950"
-                          href="#"
-                          onClick={closeMenu}
-                        >
-                          {link}
-                        </a>
+                        {link === 'About Zayra' ? (
+                          <Link
+                            className="text-sm text-neutral-600 transition hover:text-neutral-950"
+                            onClick={closeMenu}
+                            to="/about-us"
+                          >
+                            {link}
+                          </Link>
+                        ) : (
+                          <a
+                            className="text-sm text-neutral-600 transition hover:text-neutral-950"
+                            href="#"
+                            onClick={closeMenu}
+                          >
+                            {link}
+                          </a>
+                        )}
                       </li>
                     ))}
                   </ul>
