@@ -423,12 +423,11 @@ export default function FAQPage() {
                 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"
                 id="faq-contact-title"
               >
-                We are not linking placeholder contacts.
+                Need help with something else?
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">
-                Official WhatsApp, Messenger, and phone details have not been
-                added to the storefront yet. We will link verified support
-                channels here when they are available.
+                Send us a message through the contact form. Official WhatsApp,
+                Messenger, and phone details are not configured yet.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 md:grid-cols-1">
@@ -453,9 +452,9 @@ export default function FAQPage() {
           </div>
           <Link
             className="mt-7 inline-flex h-10 items-center rounded-full bg-white px-5 text-sm font-medium text-neutral-950 transition hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            to="/"
+            to="/contact"
           >
-            Back to the store
+            Contact us
           </Link>
         </section>
       </main>

@@ -6,7 +6,7 @@ import bagIcon from '../assets/header-icons/shopping-bag-cart-icon.png'
 import searchIcon from '../assets/header-icons/search-interface-symbol.png'
 import { footerColumns, socialLinks } from '../lib/site-navigation'
 
-const topLinks = ['About Us', 'Blog', 'FAQ']
+const topLinks = ['About Us', 'Contact', 'Blog', 'FAQ']
 const categoryLinks = [
   'Clothing',
   'New Arrivals',
@@ -54,12 +54,18 @@ export default function Header() {
         >
           <div className="hidden items-center gap-6 md:flex lg:gap-8">
             {topLinks.map((link) => (
-              link === 'About Us' || link === 'FAQ' ? (
+              link === 'About Us' || link === 'Contact' || link === 'FAQ' ? (
                 <Link
                   className="text-[12px] font-medium hover:text-black"
                   key={link}
                   onClick={closeMenu}
-                  to={link === 'About Us' ? '/about-us' : '/faq'}
+                  to={
+                    link === 'About Us'
+                      ? '/about-us'
+                      : link === 'Contact'
+                        ? '/contact'
+                        : '/faq'
+                  }
                 >
                   {link}
                 </Link>
@@ -168,11 +174,19 @@ export default function Header() {
                   <ul className="mt-3 space-y-2.5">
                     {column.links.map((link) => (
                       <li key={link}>
-                        {link === 'About Zayra' || link === 'FAQs' ? (
+                        {link === 'About Zayra' ||
+                        link === 'FAQs' ||
+                        link === 'Contact' ? (
                           <Link
                             className="text-sm text-neutral-600 transition hover:text-neutral-950"
                             onClick={closeMenu}
-                            to={link === 'About Zayra' ? '/about-us' : '/faq'}
+                            to={
+                              link === 'About Zayra'
+                                ? '/about-us'
+                                : link === 'Contact'
+                                  ? '/contact'
+                                  : '/faq'
+                            }
                           >
                             {link}
                           </Link>

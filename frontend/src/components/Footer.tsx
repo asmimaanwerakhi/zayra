@@ -46,10 +46,18 @@ export default function Footer() {
               <ul className="mt-4 space-y-[10px]">
                 {column.links.map((link) => (
                   <li key={link}>
-                    {link === 'About Zayra' || link === 'FAQs' ? (
+                    {link === 'About Zayra' ||
+                    link === 'FAQs' ||
+                    link === 'Contact' ? (
                       <Link
                         className="text-[11px] text-[#313650] transition hover:text-black"
-                        to={link === 'About Zayra' ? '/about-us' : '/faq'}
+                        to={
+                          link === 'About Zayra'
+                            ? '/about-us'
+                            : link === 'Contact'
+                              ? '/contact'
+                              : '/faq'
+                        }
                       >
                         {link}
                       </Link>

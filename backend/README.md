@@ -24,9 +24,16 @@ products without a slug can be reached with `product-<id>`.
 `GET /api/products/:slug/recommended` returns up to three other active products
 for the product detail page.
 `GET /sitemap.xml` lists the storefront, the public `/about-us` and `/faq`
-pages, and active product pages, including product image URLs. `GET /robots.txt`
-disallows admin and API paths and points crawlers to the sitemap. Both use
-`FRONTEND_URL` for the public storefront origin.
+pages, the `/contact` page, and active product pages, including product image
+URLs. `GET /robots.txt` disallows admin and API paths and points crawlers to
+the sitemap. Both use `FRONTEND_URL` for the public storefront origin.
+`POST /api/contact` sends validated storefront enquiries to the configured
+support mailbox.
+
+To enable message delivery, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`,
+`SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, and `CONTACT_EMAIL` in the backend
+environment. Without these values, the endpoint responds that email delivery
+is unavailable and the frontend does not show a success message.
 
 ## Admin API
 

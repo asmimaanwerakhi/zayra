@@ -14,6 +14,9 @@ The landing page is composed in layers:
   questions, topic navigation, single-open accessible accordions, and FAQPage
   JSON-LD. It reports unconfirmed store policies and contact channels instead
   of inventing details.
+- `frontend/src/pages/ContactPage.tsx` owns the responsive `/contact` page and
+  sends validated enquiries to the backend contact endpoint. Direct contact
+  links and public contact details remain marked unpublished until verified.
 - `frontend/src/components/hero-section.tsx` owns only the landing-page hero.
 - `frontend/src/components/category-section.tsx` owns the category cards below
   the hero.
@@ -102,9 +105,14 @@ behavior inside the section component; do not add a page-wide loading overlay.
   landing page adds WebSite structured data; the product page adds Product/Offer
   JSON-LD from its loaded product data. Admin routes are marked `noindex`.
 - `backend/src/routes/seo.routes.ts` serves `/sitemap.xml` with the homepage,
-  `/about-us`, and `/faq`, plus active product slugs (including legacy
+  `/about-us`, `/contact`, and `/faq`, plus active product slugs (including legacy
   `product-<id>` slugs) and image URLs. `/robots.txt` disallows admin/API paths
   and references the sitemap. Draft products are excluded.
+- `backend/src/routes/contact.routes.ts` validates and rate-limits contact
+  messages, rejects submissions with the honeypot field filled, and emails
+  accepted messages using the configured SMTP service. The endpoint returns an
+  explicit unavailable/error response rather than reporting false success when
+  delivery is not configured or fails.
 - The About page uses existing fashion assets and avoids inventing a founder
   story, team profiles, suppliers, delivery promises, return terms, payment
   methods, or contact/social URLs. Replace its transparent pending-details copy
