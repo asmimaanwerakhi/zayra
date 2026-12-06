@@ -4,6 +4,7 @@ import { imageUpload } from "../middleware/image-upload.js";
 import { requireAdmin } from "../middleware/admin-auth.js";
 import { Product } from "../models/product.model.js";
 import { deleteImage, uploadImage } from "../services/cloudinary-image.service.js";
+import { createProductSlug } from "../services/product-slug.service.js";
 
 const adminProductsRouter = Router();
 const maxProductImages = 5;
@@ -360,6 +361,7 @@ const saveProductHandler: RequestHandler = async (request, response) => {
 
       const productValues = {
         ...parsed.data,
+        slug: createProductSlug(parsed.data.name, parsed.data.sku),
         category: parsed.data.type,
         saleStartsAt: parsed.data.saleStartsAt
           ? new Date(`${parsed.data.saleStartsAt}T00:00:00.000Z`)

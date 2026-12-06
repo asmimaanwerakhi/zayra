@@ -124,8 +124,13 @@ sections, tags, prices, size options, colors, and a stock entry for every
 size-color combination.
 
 The public storefront endpoint `GET /api/products/latest` returns up to six
-recently added active products for the landing-page product section. Products
-saved as drafts are only visible in the admin area.
+recently added active products for the landing-page product section. Selecting
+a product opens `/product/:slug`, which loads its public details from
+`GET /api/products/:slug`. New and edited products receive a URL-safe slug from
+their name and SKU; older products without a slug remain available using a
+`product-<id>` fallback. The detail page also loads up to three suggestions
+from `GET /api/products/:slug/recommended`. Products saved as drafts are only
+visible in the admin area.
 
 ## Useful Commands
 

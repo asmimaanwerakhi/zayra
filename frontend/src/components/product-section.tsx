@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { LoaderCircle, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { getStoreApiError, storeApi, type StoreProduct } from '../lib/store-api'
 
 function getDisplayPrice(product: StoreProduct, now: number): number {
@@ -91,34 +92,38 @@ export default function ProductSection() {
             const isOnSale = displayPrice < product.price
 
             return (
-              <article
-                className="overflow-hidden rounded-2xl bg-white"
+              <Link
+                aria-label={`View ${product.name} product details`}
+                className="group block overflow-hidden rounded-2xl bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                 key={product._id}
+                to={`/product/${encodeURIComponent(product.slug)}`}
               >
-                <div className="aspect-square overflow-hidden bg-white">
-                  <img
-                    alt={product.name}
-                    className="h-full w-full object-contain p-3 transition-transform duration-300 hover:scale-[1.03]"
-                    loading="lazy"
-                    src={product.imageUrl}
-                  />
-                </div>
-                <div className="space-y-1 px-4 pb-4 pt-1 sm:px-5 sm:pb-5">
-                  <h3 className="line-clamp-2 text-base font-medium text-neutral-950">
-                    {product.name}
-                  </h3>
-                  <div className="flex items-center gap-2 text-sm">
-                    <span className="font-medium text-neutral-950">
-                      ${displayPrice.toFixed(2)}
-                    </span>
-                    {isOnSale && (
-                      <span className="text-xs text-neutral-400 line-through">
-                        ${product.price.toFixed(2)}
-                      </span>
-                    )}
+                <article>
+                  <div className="aspect-square overflow-hidden bg-white">
+                    <img
+                      alt={product.name}
+                      className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      src={product.imageUrl}
+                    />
                   </div>
-                </div>
-              </article>
+                  <div className="space-y-1 px-4 pb-4 pt-1 sm:px-5 sm:pb-5">
+                    <h3 className="line-clamp-2 text-base font-medium text-neutral-950">
+                      {product.name}
+                    </h3>
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="font-medium text-neutral-950">
+                        ${displayPrice.toFixed(2)}
+                      </span>
+                      {isOnSale && (
+                        <span className="text-xs text-neutral-400 line-through">
+                          ${product.price.toFixed(2)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </Link>
             )
           })}
         </div>

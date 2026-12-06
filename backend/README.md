@@ -18,6 +18,11 @@
 The API health endpoint is `GET /api/health`.
 The public storefront endpoint `GET /api/products/latest` returns up to six
 recent active products and excludes admin-only cost data.
+`GET /api/products/:slug` returns public details for one active product. New
+and edited products receive a URL-safe slug based on their name and SKU; legacy
+products without a slug can be reached with `product-<id>`.
+`GET /api/products/:slug/recommended` returns up to three other active products
+for the product detail page.
 
 ## Admin API
 

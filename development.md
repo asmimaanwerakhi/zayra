@@ -14,6 +14,11 @@ The landing page is composed in layers:
   the sub-hero.
 - `frontend/src/components/product-section.tsx` displays up to six latest active
   products in a responsive card grid, using the public products API.
+- `frontend/src/pages/ProductPage.tsx` displays active product details at
+  `/product/:slug`, including its image gallery, variant availability, pricing,
+  and care information. The details column stays sticky beside the gallery on
+  desktop, and `YouMayLikeSection.tsx` shows up to three other active products.
+  Product links use the public products API.
 - `frontend/src/components/hero-section.css` contains the initial hero styling;
   new frontend styling should use Tailwind utilities instead.
 - `frontend/src/components/Header.tsx` and `Footer.tsx` remain the owners of their
@@ -71,8 +76,10 @@ grid, image crop, overlays, and responsive layout.
   the legacy `category`, `stock`, and primary `imageUrl` fields remain available
   for existing admin product-list data.
 - `backend/src/routes/public-products.routes.ts` returns a limited projection of
-  the newest active products to the storefront without exposing admin-only cost
-  data.
+  the newest active products and public details by slug to the storefront
+  without exposing admin-only cost data, including up to three recommendations
+  excluding the current product. New and edited products use a name-and-SKU
+  slug; legacy products without one use a `product-<id>` fallback.
 - `backend/src/services/cloudinary-image.service.ts` uploads images server-side
   and requests Cloudinary's automatic delivery format and quality. MongoDB
   stores the admin profile and product metadata; the browser never receives
