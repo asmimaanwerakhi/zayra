@@ -27,7 +27,7 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="w-full border-t border-[#ececec] bg-[#f8f9f9] text-[#1b1d38]">
-      <div className="mx-auto max-w-[1320px] px-6 py-6 sm:px-10 lg:px-[86px]">
+      <div className="mx-auto max-w-[1600px] px-[clamp(16px,2.75vw,40px)] py-6">
         <div className="grid grid-cols-1 gap-8 pb-8 md:grid-cols-[1.25fr_repeat(4,1fr)] md:gap-7">
           <div>
             <img

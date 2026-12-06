@@ -10,7 +10,7 @@ export default function Header() {
   return (
     <header className="w-full bg-[#f4f4f4] text-[#1b1d38]">
       <div>
-        <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between px-6 lg:px-10">
+        <div className="mx-auto flex h-[68px] max-w-[1600px] items-center justify-between px-[clamp(16px,2.75vw,40px)]">
           <a href="#" aria-label="Zayra home" className="flex items-center">
             <img
               src="/zayra-logo.svg"
@@ -41,7 +41,7 @@ export default function Header() {
       </div>
 
       <div>
-        <div className="mx-auto flex h-[54px] max-w-[1400px] items-center px-6 lg:px-10">
+        <div className="mx-auto flex h-[54px] max-w-[1600px] items-center px-[clamp(16px,2.75vw,40px)]">
           <div className="relative mr-8 hidden w-[290px] shrink-0 items-center md:flex">
             <input
               type="search"

@@ -49,7 +49,7 @@ export default function ProductSection() {
     <section
       aria-labelledby="product-section-title"
       aria-busy={isLoading}
-      className="mx-auto mt-12 w-full max-w-[1200px] px-4 pb-8 sm:px-6 md:px-9"
+      className="mx-auto mt-12 w-full max-w-[1600px] px-4 pb-8 sm:px-6 md:px-9"
     >
       <header className="mb-8 text-center">
         <h2
@@ -86,7 +86,7 @@ export default function ProductSection() {
           New products will appear here soon.
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3">
           {products.slice(0, 6).map((product) => {
             const displayPrice = getDisplayPrice(product, now)
             const isOnSale = displayPrice < product.price

@@ -6,7 +6,7 @@ export default function CollectionBanner() {
   return (
     <section
       aria-label="Men's plaid collection"
-      className="mx-auto mt-8 w-full max-w-[1200px] px-4 pb-16 sm:px-6 md:px-9"
+      className="mx-auto mt-8 w-full max-w-[1600px] px-4 pb-16 sm:px-6 md:px-9"
     >
       <div className="relative overflow-hidden rounded-2xl bg-white sm:rounded-3xl">
         <picture>
