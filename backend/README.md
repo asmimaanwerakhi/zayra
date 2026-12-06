@@ -30,10 +30,17 @@ must remain in the backend environment.
 - `POST /api/admin/auth/avatar` — upload the profile image (`image` form field).
 - `POST /api/admin/auth/logout` — clear the session.
 - `GET /api/admin/products` — list products (authenticated).
-- `POST /api/admin/products` — create a product and upload its `image`
-  (authenticated; multipart form).
+- `POST /api/admin/products` — create a product (authenticated; multipart form
+  with a JSON `data` field, one to five `images` fields, and an optional
+  `sizeChartImage` field).
+- `PATCH /api/admin/products/:productId` — update an existing product. Existing
+  gallery and size-chart images are retained unless replacement files are
+  submitted.
 
 Profile and product images are uploaded by the API to Cloudinary. The original
 upload is retained there; the returned delivery URL requests automatic format
-and quality (`f_auto,q_auto`) and uses a role-appropriate crop/size. Uploads are
-limited to supported image MIME types and 8 MB.
+and quality (`f_auto,q_auto`) and uses a role-appropriate crop/size. JPEG, PNG,
+and WebP files are accepted up to 8 MB each. Product records include separate
+audience sections and product type, SKU and brand, pricing and sale metadata,
+size/color variants with per-variant stock, gallery images, and optional care
+and size-chart details.

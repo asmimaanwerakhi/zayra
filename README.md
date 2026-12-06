@@ -90,12 +90,20 @@ When changing the frontend origin, update the backend's `FRONTEND_URL` to match.
 
 - Sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 - Set the admin display name and profile image after the first sign-in.
-- View products and create products with a name, description, category, price,
-  stock quantity, and image.
-- Profile and product records are stored in MongoDB.
+- Create and edit products with a unique SKU, brand, audience sections, product type,
+  description, product flags, regular and optional sale pricing, cost price,
+  and active/draft status.
+- Configure size types (alphabetical, numeric, kids' age, free size, or custom),
+  colors, and stock/extra price for each size-color combination. Custom types
+  and brands become available for later products.
+- Upload up to five gallery images, choose the main image, optionally associate
+  images with colors, and add size-chart images for stitched clothing.
+- Add fabric, fit, care instructions, model height/size, kids' age range, and
+  homepage featured status.
+- Product and admin profile records are stored in MongoDB.
 - Images are uploaded by the backend to Cloudinary under `zayra/admin` and
   `zayra/products`. Delivery URLs request automatic format and quality
-  (`f_auto,q_auto`). Uploads accept JPEG, PNG, or WebP images up to 8 MB.
+  (`f_auto,q_auto`). JPEG, PNG, and WebP uploads are limited to 8 MB per image.
 
 The backend exposes the following admin endpoints:
 
@@ -107,7 +115,13 @@ The backend exposes the following admin endpoints:
 | `POST` | `/api/admin/auth/avatar` | Upload the profile image |
 | `POST` | `/api/admin/auth/logout` | End the admin session |
 | `GET` | `/api/admin/products` | List products (authenticated) |
-| `POST` | `/api/admin/products` | Create a product (authenticated) |
+| `POST` | `/api/admin/products` | Create a product (authenticated multipart upload) |
+| `PATCH` | `/api/admin/products/:productId` | Update a product (authenticated multipart upload) |
+
+Product creation sends a JSON `data` field, one to five `images` fields, and an
+optional `sizeChartImage` field. The `data` object includes product details,
+sections, tags, prices, size options, colors, and a stock entry for every
+size-color combination.
 
 ## Useful Commands
 

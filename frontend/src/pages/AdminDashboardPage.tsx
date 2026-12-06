@@ -1,7 +1,6 @@
 import axios from 'axios'
 import { useEffect, useState } from 'react'
 import {
-  ArrowUpRight,
   Boxes,
   ChartNoAxesCombined,
   CirclePlus,
@@ -9,6 +8,7 @@ import {
   LoaderCircle,
   LogOut,
   Package,
+  Pencil,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import AdminProductForm from '../components/admin/AdminProductForm'
@@ -20,7 +20,7 @@ import {
   type AdminProfile,
 } from '../lib/admin-api'
 
-type DashboardTab = 'overview' | 'products' | 'add-product'
+type DashboardTab = 'overview' | 'products' | 'add-product' | 'edit-product'
 
 const navItems: { id: DashboardTab; label: string; icon: typeof ChartNoAxesCombined }[] = [
   { id: 'overview', label: 'Overview', icon: ChartNoAxesCombined },
@@ -33,6 +33,7 @@ export default function AdminDashboardPage() {
   const [admin, setAdmin] = useState<AdminProfile | null>(null)
   const [products, setProducts] = useState<AdminProduct[]>([])
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview')
+  const [editingProduct, setEditingProduct] = useState<AdminProduct | null>(null)
   const [profileStep, setProfileStep] = useState<'name' | 'avatar' | null>(null)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
@@ -92,6 +93,20 @@ export default function AdminDashboardPage() {
 
   function handleProductCreated(product: AdminProduct) {
     setProducts((current) => [product, ...current])
+    setEditingProduct(null)
+    setActiveTab('products')
+  }
+
+  function handleEditProduct(product: AdminProduct) {
+    setEditingProduct(product)
+    setActiveTab('edit-product')
+  }
+
+  function handleProductUpdated(product: AdminProduct) {
+    setProducts((current) =>
+      current.map((existing) => (existing._id === product._id ? product : existing)),
+    )
+    setEditingProduct(null)
     setActiveTab('products')
   }
 
@@ -104,11 +119,27 @@ export default function AdminDashboardPage() {
   }
 
   const pageTitle =
-    activeTab === 'add-product'
+    activeTab === 'edit-product'
+      ? 'Edit product'
+      : activeTab === 'add-product'
       ? 'Add a product'
       : activeTab === 'products'
         ? 'Products'
         : 'Overview'
+  const brandOptions = [
+    ...new Set(
+      products
+        .map((product) => product.brand?.trim())
+        .filter((brand): brand is string => Boolean(brand)),
+    ),
+  ]
+  const typeOptions = [
+    ...new Set(
+      products
+        .map((product) => product.type || product.category)
+        .filter((type): type is string => Boolean(type)),
+    ),
+  ]
 
   return (
     <div className="min-h-screen bg-stone-100 text-neutral-950">
@@ -200,7 +231,18 @@ export default function AdminDashboardPage() {
                 </p>
                 <h1 className="mt-2 text-3xl font-semibold tracking-tight">{pageTitle}</h1>
               </div>
-              {activeTab !== 'add-product' && (
+              {activeTab === 'edit-product' ? (
+                <button
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 text-sm font-semibold text-neutral-700 transition hover:bg-stone-50"
+                  onClick={() => {
+                    setEditingProduct(null)
+                    setActiveTab('products')
+                  }}
+                  type="button"
+                >
+                  Cancel edit
+                </button>
+              ) : activeTab !== 'add-product' && (
                 <button
                   className="inline-flex h-11 items-center gap-2 rounded-xl bg-neutral-950 px-4 text-sm font-semibold text-white transition hover:bg-neutral-800"
                   onClick={() => setActiveTab('add-product')}
@@ -229,7 +271,13 @@ export default function AdminDashboardPage() {
                   <StatCard
                     icon={Layers3}
                     label="Categories"
-                    value={String(new Set(products.map((product) => product.category)).size)}
+                    value={String(
+                      new Set(
+                        products
+                          .map((product) => product.type || product.category)
+                          .filter((type): type is string => Boolean(type)),
+                      ).size,
+                    )}
                   />
                   <StatCard
                     icon={Package}
@@ -237,13 +285,31 @@ export default function AdminDashboardPage() {
                     value={String(products.reduce((total, product) => total + product.stock, 0))}
                   />
                 </div>
-                <ProductList products={products.slice(0, 5)} />
+                <ProductList
+                  onEdit={handleEditProduct}
+                  products={products.slice(0, 5)}
+                />
               </section>
             )}
 
-            {activeTab === 'products' && <ProductList products={products} />}
+            {activeTab === 'products' && (
+              <ProductList onEdit={handleEditProduct} products={products} />
+            )}
             {activeTab === 'add-product' && (
-              <AdminProductForm onCreated={handleProductCreated} />
+              <AdminProductForm
+                brandOptions={brandOptions}
+                onSaved={handleProductCreated}
+                typeOptions={typeOptions}
+              />
+            )}
+            {activeTab === 'edit-product' && editingProduct && (
+              <AdminProductForm
+                brandOptions={brandOptions}
+                key={editingProduct._id}
+                onSaved={handleProductUpdated}
+                product={editingProduct}
+                typeOptions={typeOptions}
+              />
             )}
           </main>
         </div>
@@ -282,7 +348,13 @@ function StatCard({
   )
 }
 
-function ProductList({ products }: { products: AdminProduct[] }) {
+function ProductList({
+  products,
+  onEdit,
+}: {
+  products: AdminProduct[]
+  onEdit: (product: AdminProduct) => void
+}) {
   if (products.length === 0) {
     return (
       <section className="mt-6 rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
@@ -301,23 +373,73 @@ function ProductList({ products }: { products: AdminProduct[] }) {
         <h2 className="font-semibold">Recent products</h2>
         <span className="text-xs text-neutral-500">{products.length} shown</span>
       </div>
-      <div className="divide-y divide-stone-100">
+      <div className="grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {products.map((product) => (
-          <article className="flex items-center gap-4 px-5 py-4" key={product._id}>
-            <img
-              alt=""
-              className="h-14 w-14 rounded-xl bg-stone-100 object-cover"
-              src={product.imageUrl}
-            />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">{product.name}</p>
-              <p className="mt-1 text-xs text-neutral-500">{product.category}</p>
+          <article
+            className="overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-lg hover:shadow-stone-200/50"
+            key={product._id}
+          >
+            <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
+              <img
+                alt={product.name}
+                className="h-full w-full object-cover"
+                loading="lazy"
+                src={product.imageUrl}
+              />
+              <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+                {product.status && (
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize ${
+                      product.status === 'active'
+                        ? 'bg-emerald-50 text-emerald-800'
+                        : 'bg-white/90 text-neutral-600'
+                    }`}
+                  >
+                    {product.status}
+                  </span>
+                )}
+                {product.featured && (
+                  <span className="rounded-full bg-neutral-950 px-2.5 py-1 text-[11px] font-semibold text-white">
+                    Featured
+                  </span>
+                )}
+              </div>
             </div>
-            <div className="text-right">
-              <p className="text-sm font-semibold">${product.price.toFixed(2)}</p>
-              <p className="mt-1 text-xs text-neutral-500">{product.stock} in stock</p>
+            <div className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="line-clamp-2 text-sm font-semibold leading-5">
+                    {product.name}
+                  </h3>
+                  <p className="mt-1 truncate text-xs text-neutral-500">
+                    {[product.brand, product.sections?.join(', '), product.type || product.category]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </div>
+                <button
+                  aria-label={`Edit ${product.name}`}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200 text-neutral-600 transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+                  onClick={() => onEdit(product)}
+                  type="button"
+                >
+                  <Pencil size={15} />
+                </button>
+              </div>
+              <div className="flex items-end justify-between border-t border-stone-100 pt-3">
+                <div>
+                  {product.salePrice != null && (
+                    <p className="text-xs text-neutral-400 line-through">
+                      ${product.price.toFixed(2)}
+                    </p>
+                  )}
+                  <p className="text-sm font-semibold">
+                    ${(product.salePrice ?? product.price).toFixed(2)}
+                  </p>
+                </div>
+                <p className="text-xs text-neutral-500">{product.stock} in stock</p>
+              </div>
             </div>
-            <ArrowUpRight className="hidden text-neutral-400 sm:block" size={16} />
           </article>
         ))}
       </div>

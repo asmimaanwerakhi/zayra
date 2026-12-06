@@ -46,11 +46,16 @@ grid, image crop, overlays, and responsive layout.
 
 - `frontend/src/pages/AdminLoginPage.tsx` handles the admin sign-in screen.
 - `frontend/src/pages/AdminDashboardPage.tsx` owns the authenticated dashboard
-  shell, greeting/avatar, product list, and tab navigation.
+  shell, greeting/avatar, responsive product-card grid, product edit navigation,
+  and tab navigation.
 - `frontend/src/components/admin/ProfileSetupModal.tsx` requests the admin name
   and profile image after the first login when either is missing.
 - `frontend/src/components/admin/AdminProductForm.tsx` submits validated product
-  details and an image as multipart form data.
+  details, size/color stock variants, and a product-image gallery as multipart
+  form data for product creation and editing. Existing images are retained when
+  an edit does not upload replacements. The form supports custom product types
+  and sizes, sale metadata, status/featured flags, and optional size-chart and
+  care details.
 - `frontend/src/lib/admin-api.ts` centralizes the API base URL, cookie-enabled
   requests, and API error messages.
 - Backend auth and product routes live in
@@ -58,6 +63,11 @@ grid, image crop, overlays, and responsive layout.
   `backend/src/routes/admin-products.routes.ts`. Credentials are read from
   backend environment variables, and protected routes use the HTTP-only session
   cookie. Keep admin credentials and Cloudinary secrets out of frontend code.
+- `backend/src/models/product.model.ts` stores audience sections separately
+  from product type, unique SKU/brand, price and sale fields, images, and
+  size/color variants. Variant stock is tracked per size-color combination;
+  the legacy `category`, `stock`, and primary `imageUrl` fields remain available
+  for existing admin product-list data.
 - `backend/src/services/cloudinary-image.service.ts` uploads images server-side
   and requests Cloudinary's automatic delivery format and quality. MongoDB
   stores the admin profile and product metadata; the browser never receives
