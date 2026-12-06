@@ -49,7 +49,7 @@ export default function ProductSection() {
     <section
       aria-labelledby="product-section-title"
       aria-busy={isLoading}
-      className="mx-auto mt-12 w-full max-w-[1200px] px-4 pb-16 sm:px-6 md:px-9"
+      className="mx-auto mt-12 w-full max-w-[1200px] px-4 pb-8 sm:px-6 md:px-9"
     >
       <header className="mb-8 text-center">
         <h2

@@ -14,6 +14,9 @@ The landing page is composed in layers:
   the sub-hero.
 - `frontend/src/components/product-section.tsx` displays up to six latest active
   products in a responsive card grid, using the public products API.
+- `frontend/src/components/collection-banner.tsx` displays the plaid collection
+  banner directly below the landing-page products, with separate desktop and
+  mobile image assets and a centered promotional message and shop link.
 - `frontend/src/pages/ProductPage.tsx` displays active product details at
   `/product/:slug`, including its image gallery, variant availability, pricing,
   and care information. The details column stays sticky beside the gallery on
