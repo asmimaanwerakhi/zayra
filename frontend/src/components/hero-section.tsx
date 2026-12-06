@@ -1,13 +1,25 @@
+import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import heroImage from '../assets/hero-section-image.webp'
+import HeroSecShimmerUI from './hero-sec-shimmer-ui'
 import './hero-section.css'
 
 const customerAvatars = ['👩🏻', '👨🏻', '👩🏼', '👨🏽']
 
 export default function HeroSection() {
+  const [isImageLoaded, setIsImageLoaded] = useState(false)
+
   return (
-    <section className="hero-section" aria-labelledby="hero-section-title">
-      <div className="hero-section__copy">
+    <section
+      aria-busy={!isImageLoaded}
+      aria-labelledby="hero-section-title"
+      className={`hero-section${isImageLoaded ? ' hero-section--ready' : ''}`}
+    >
+      {!isImageLoaded && <HeroSecShimmerUI />}
+      <div
+        aria-hidden={!isImageLoaded}
+        className="hero-section__copy"
+      >
         <h1 id="hero-section-title">
           Unleash Your Style Shop the Latest Trends
         </h1>
@@ -48,8 +60,16 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="hero-section__image">
-        <img src={heroImage} alt="Model wearing a relaxed casual outfit" />
+      <div
+        aria-hidden={!isImageLoaded}
+        className="hero-section__image"
+      >
+        <img
+          alt="Model wearing a relaxed casual outfit"
+          onError={() => setIsImageLoaded(true)}
+          onLoad={() => setIsImageLoaded(true)}
+          src={heroImage}
+        />
       </div>
     </section>
   )

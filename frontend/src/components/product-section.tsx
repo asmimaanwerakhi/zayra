@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
-import { LoaderCircle, RefreshCw } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { RefreshCw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { getStoreApiError, storeApi, type StoreProduct } from '../lib/store-api'
+import ProductSecShimmerUI from './product-sec-shimmer-ui'
+import './product-section.css'
 
 function getDisplayPrice(product: StoreProduct, now: number): number {
   if (!product.tags.includes('sale') || product.salePrice == null) return product.price
@@ -14,11 +16,33 @@ function getDisplayPrice(product: StoreProduct, now: number): number {
 }
 
 export default function ProductSection() {
+  const sectionRef = useRef<HTMLElement>(null)
   const [products, setProducts] = useState<StoreProduct[]>([])
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [reloadKey, setReloadKey] = useState(0)
   const [now, setNow] = useState(0)
+  const [hasEnteredViewport, setHasEnteredViewport] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  )
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEnteredViewport(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.05 },
+    )
+    observer.observe(section)
+
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -49,9 +73,10 @@ export default function ProductSection() {
     <section
       aria-labelledby="product-section-title"
       aria-busy={isLoading}
-      className="mx-auto mt-12 w-full max-w-[1600px] px-4 pb-8 sm:px-6 md:px-9"
+      className={`product-section mx-auto mt-12 w-full max-w-[1600px] px-4 pb-8 sm:px-6 md:px-9${hasEnteredViewport ? ' product-section--entered' : ''}`}
+      ref={sectionRef}
     >
-      <header className="mb-8 text-center">
+      <header className="product-section__header mb-8 text-center">
         <h2
           className="text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl"
           id="product-section-title"
@@ -62,13 +87,7 @@ export default function ProductSection() {
       </header>
 
       {isLoading ? (
-        <div
-          aria-label="Loading products"
-          className="grid min-h-56 place-items-center rounded-2xl bg-white"
-          role="status"
-        >
-          <LoaderCircle className="animate-spin text-neutral-500" size={28} />
-        </div>
+        <ProductSecShimmerUI />
       ) : error ? (
         <div className="rounded-2xl border border-red-100 bg-white px-5 py-10 text-center">
           <p className="text-sm text-red-700" role="alert">{error}</p>
@@ -94,7 +113,7 @@ export default function ProductSection() {
             return (
               <Link
                 aria-label={`View ${product.name} product details`}
-                className="group block overflow-hidden rounded-2xl bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+                className="product-section__card group block overflow-hidden rounded-2xl bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                 key={product._id}
                 to={`/product/${encodeURIComponent(product.slug)}`}
               >

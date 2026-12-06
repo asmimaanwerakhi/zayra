@@ -18,13 +18,16 @@ The landing page is composed in layers:
 - `frontend/src/components/featured-collections.tsx` owns the five-card featured
   collection mosaic after the plaid collection banner, including the tall center
   image.
+- `frontend/src/components/SeoHead.tsx` manages browser metadata for public
+  routes. `frontend/src/lib/seo.ts` resolves the canonical storefront origin.
 - `frontend/src/pages/ProductPage.tsx` displays active product details at
   `/product/:slug`, including its image gallery, variant availability, pricing,
   and care information. The details column stays sticky beside the gallery on
   desktop, and `YouMayLikeSection.tsx` shows up to three other active products.
   Product links use the public products API.
-- `frontend/src/components/hero-section.css` contains the initial hero styling;
-  new frontend styling should use Tailwind utilities instead.
+- `frontend/src/components/hero-section.css` contains the hero layout and its
+  scoped entrance keyframes. Use Tailwind for ordinary component styling; keep
+  CSS files scoped to a component when keyframes or motion preferences need them.
 - `frontend/src/components/Header.tsx` and `Footer.tsx` remain the owners of their
   respective shared site sections. The header uses a centered text wordmark,
   utility links, a retained search/category row, and a menu drawer that reuses
@@ -48,14 +51,62 @@ shows a standing model in a plaid overshirt. The implementation uses the supplie
 file rather than substituting a different image; the surrounding layout and crop
 are responsive.
 
+The hero displays `frontend/src/components/hero-sec-shimmer-ui.tsx` until its
+image loads. Once loaded, the text panel and image enter with a subtle staggered
+animation. The motion is CSS-based and disabled for users who prefer reduced
+motion.
+
 The category section uses the three supplied category WebP assets in portrait
-cards with centered labels and item counts. Tailwind utilities handle the card
-grid, image crop, overlays, and responsive layout.
+cards with centered labels and item counts. Images are lazy-loaded. On first
+entry into the viewport, the heading and cards animate once; scrolling away and
+back does not replay the animation. Category shimmer-on-scroll was intentionally
+removed to avoid the image → shimmer → image flash.
+
+The product section loads up to six active products from the public API.
+`frontend/src/components/product-sec-shimmer-ui.tsx` supplies the card-shaped
+placeholder while that request is pending. When the section first enters the
+viewport, its heading animates in; product cards stagger in once data is ready.
+The reveal is not re-triggered by scrolling back.
+
+The plaid collection banner uses
+`frontend/src/components/collection-banner-shimmer-ui.tsx` while its responsive
+desktop/mobile image loads. Once the image is loaded and the banner has entered
+the viewport, the banner, image, and promotional copy animate in once.
 
 The featured-collections section follows the plaid collection banner and uses
 five supplied WebP images in a responsive mosaic. On desktop, two stacked cards
 flank a portrait center card; smaller screens stack the cards and preserve the
-center image's portrait crop.
+center image's portrait crop. Each tile uses
+`frontend/src/components/featured-collections-shimmer-ui.tsx` while its image
+loads. The section heading animates on first entry; each card animates once when
+it enters the viewport and its image is loaded. Scrolling back does not replay
+these animations.
+
+The landing page order is Hero → Category → Our Products → Collection Banner →
+Featured Collections → Footer. Keep section-specific shimmer and animation
+behavior inside the section component; do not add a page-wide loading overlay.
+
+## SEO behavior and deployment
+
+- `frontend/index.html` contains the default storefront title, description,
+  favicon, and social metadata.
+- `frontend/src/components/SeoHead.tsx` updates title, description, robots,
+  canonical URL, Open Graph, and Twitter metadata for the active route. The
+  landing page adds WebSite structured data; the product page adds Product/Offer
+  JSON-LD from its loaded product data. Admin routes are marked `noindex`.
+- `backend/src/routes/seo.routes.ts` serves `/sitemap.xml` with the homepage and
+  active product slugs (including legacy `product-<id>` slugs) and image URLs.
+  `/robots.txt` disallows admin/API paths and references the sitemap. Draft
+  products are excluded.
+- The Vite development server proxies `/sitemap.xml` and `/robots.txt` to the
+  backend. For production, set backend `FRONTEND_URL` and frontend
+  `VITE_SITE_URL` to the public storefront origin, then route the storefront's
+  `/sitemap.xml` request to the backend. The frontend build emits `robots.txt`
+  with the configured sitemap URL.
+- The frontend is a client-rendered SPA. Product-specific metadata is applied
+  after product data loads, so crawlers or social preview bots that do not run
+  JavaScript may see only the generic metadata in `index.html`. SSR or
+  prerendering is needed for universal product-page previews.
 
 ## Admin dashboard
 
@@ -109,16 +160,16 @@ center image's portrait crop.
 4. Keep `App.tsx` as the application entry/composition point; do not put a full
    landing page or section implementation directly in it.
 5. Use Tailwind utility classes for all new or changed frontend styling,
-   including layout, spacing, colors, typography, and responsive states. Do not
-   add component stylesheets or global CSS for a visual task unless Tailwind
-   cannot express the requirement; explain the reason and keep any necessary CSS
-   scoped to the component.
+   including layout, spacing, colors, typography, and responsive states. Use
+   component-scoped CSS only for requirements Tailwind does not express cleanly,
+   such as keyframe sequences; include reduced-motion behavior for animations.
 6. Use assets already provided for the requested design. If an asset's subject
    differs from the reference, state the mismatch and do not silently replace it.
 7. Preserve existing naming, formatting, dependencies, and visual conventions.
    Avoid adding abstractions or packages unless the task needs them.
-8. Validate the relevant frontend changes with `npm run build` and `npm run lint`
+8. Validate relevant frontend changes with `npm run build` and `npm run lint`
    from `frontend/`. For visual work, also check the target desktop size and a
-   narrow mobile viewport.
+   narrow mobile viewport. Scroll-triggered reveals should run once, not replay
+   when the user scrolls away and back.
 9. Keep admin UI styling in Tailwind utilities and admin API/authentication,
    MongoDB access, and Cloudinary uploads in their respective existing layers.

@@ -8,6 +8,7 @@ import { adminAuthRouter } from "./routes/admin-auth.routes.js";
 import { adminProductsRouter } from "./routes/admin-products.routes.js";
 import { healthRouter } from "./routes/health.routes.js";
 import { publicProductsRouter } from "./routes/public-products.routes.js";
+import { seoRouter } from "./routes/seo.routes.js";
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use("/api/health", healthRouter);
 app.use("/api/products", publicProductsRouter);
 app.use("/api/admin/auth", adminAuthRouter);
 app.use("/api/admin/products", adminProductsRouter);
+app.use(seoRouter);
 
 app.use((_request, response) => {
   response.status(404).json({ message: "Route not found" });

@@ -70,6 +70,7 @@ Open a second terminal:
 ```powershell
 cd frontend
 npm install
+Copy-Item .env.example .env
 npm run dev
 ```
 
@@ -85,6 +86,27 @@ VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
 When changing the frontend origin, update the backend's `FRONTEND_URL` to match.
+
+## SEO and production routing
+
+The storefront has default metadata plus route-specific titles, descriptions,
+canonical URLs, Open Graph/Twitter tags, and structured data for products.
+Admin routes are marked `noindex`. The backend serves a live `/sitemap.xml`
+containing the homepage and active products, and `/robots.txt` disallows admin
+and API paths. Product sitemap entries include their image URLs.
+
+For production, set `FRONTEND_URL` in the backend environment and
+`VITE_SITE_URL` in the frontend build environment to the public storefront
+origin. Configure the web host or reverse proxy to send the storefront's
+`/sitemap.xml` request to the backend; the frontend build generates
+`robots.txt` with the configured sitemap URL. The Vite development server
+proxies both SEO endpoints to the backend.
+
+The storefront is a client-rendered SPA: product-specific metadata is applied
+after the product loads in the browser. Crawlers and social preview bots that
+do not execute JavaScript will see the generic metadata from `index.html`;
+server rendering or prerendering would be needed for universal per-product
+social previews.
 
 ## Admin Features
 
@@ -152,11 +174,11 @@ backend/
     config/       Environment, database, and Cloudinary configuration
     middleware/   Admin authentication and image-upload handling
     models/       MongoDB models
-    routes/       Health, admin auth, and product API routes
+    routes/       Health, admin auth, product API, and SEO routes
     services/     Cloudinary image upload service
 frontend/
   src/
-    components/   Shared and page-section components
+    components/   Shared, SEO, and page-section components
     pages/        Landing page and admin pages
     lib/          Admin API client
 development.md   Development conventions and implementation notes

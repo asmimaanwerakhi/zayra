@@ -1,12 +1,27 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import SeoHead from './components/SeoHead'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import AdminLoginPage from './pages/AdminLoginPage'
 import LandingPage from './pages/LandingPage'
 import ProductPage from './pages/ProductPage'
 
+function AdminRouteSeo() {
+  const { pathname } = useLocation()
+  if (!pathname.startsWith('/admin')) return null
+
+  return (
+    <SeoHead
+      description="Zayra store administration."
+      noindex
+      title="Admin | Zayra"
+    />
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <AdminRouteSeo />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/product/:slug" element={<ProductPage />} />

@@ -1,6 +1,8 @@
+import { useEffect, useRef, useState } from 'react'
 import setCollectionImage from '../assets/categories/set-collection.webp'
 import shirtCollectionImage from '../assets/categories/shirt-collection.webp'
 import tshirtCollectionImage from '../assets/categories/t-shirt-collection.webp'
+import './category-section.css'
 
 const categories = [
   {
@@ -24,10 +26,36 @@ const categories = [
 ]
 
 export default function CategorySection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [hasEnteredViewport, setHasEnteredViewport] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  )
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    if (typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEnteredViewport(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.05 },
+    )
+    observer.observe(section)
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <section
       aria-labelledby="category-section-title"
-      className="mx-auto mt-12 w-full max-w-[1600px] px-4 pb-14 sm:px-6 md:px-9"
+      className={`category-section mx-auto mt-12 w-full max-w-[1600px] px-4 pb-14 sm:px-6 md:px-9${hasEnteredViewport ? ' category-section--revealed' : ''}`}
+      ref={sectionRef}
     >
       <h2
         className="mb-8 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl"
@@ -40,13 +68,14 @@ export default function CategorySection() {
         {categories.map((category) => (
           <a
             aria-label={`${category.name}, ${category.itemCount}`}
-            className="group relative block aspect-[19/20] overflow-hidden rounded-[24px] bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+            className="category-section__card group relative block aspect-[19/20] overflow-hidden rounded-[24px] bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
             href="#shop"
             key={category.name}
           >
             <img
               alt={category.imageAlt}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
               src={category.image}
             />
             <span className="absolute inset-0 flex flex-col items-center justify-center bg-black/10 text-center text-white">

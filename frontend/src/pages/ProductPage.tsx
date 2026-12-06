@@ -3,7 +3,9 @@ import { LoaderCircle, Minus, Plus, RefreshCw } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import SeoHead from '../components/SeoHead'
 import YouMayLikeSection from '../components/YouMayLikeSection'
+import { getSiteUrl } from '../lib/seo'
 import {
   getStoreApiError,
   storeApi,
@@ -102,9 +104,50 @@ function ProductDetails({ slug }: { slug: string }) {
     Boolean(selectedVariant) &&
     (selectedVariant?.stock ?? 0) > 0 &&
     quantity <= (selectedVariant?.stock ?? 0)
+  const totalStock =
+    product?.variants.reduce((total, variant) => total + variant.stock, 0) ?? 0
+  const productUrl = product
+    ? `${getSiteUrl()}/product/${encodeURIComponent(product.slug)}`
+    : undefined
+  const productStructuredData = product
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        description: product.description,
+        image: sortedImages.map((image) => image.url),
+        brand: product.brand
+          ? { '@type': 'Brand', name: product.brand }
+          : undefined,
+        category: product.type,
+        url: productUrl,
+        offers: {
+          '@type': 'Offer',
+          url: productUrl,
+          priceCurrency: 'USD',
+          price: getDisplayPrice(product, now).toFixed(2),
+          availability:
+            totalStock > 0
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/OutOfStock',
+          itemCondition: 'https://schema.org/NewCondition',
+        },
+      }
+    : undefined
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f4f4f4] text-neutral-950">
+      <SeoHead
+        description={
+          product?.description ||
+          'Explore clothing and curated collections from Zayra.'
+        }
+        image={sortedImages[0]?.url ?? product?.imageUrl}
+        noindex={isLoading || Boolean(error) || !product}
+        structuredData={productStructuredData}
+        title={product ? `${product.name} | Zayra` : 'Product details | Zayra'}
+        type={product ? 'product' : 'website'}
+      />
       <Header />
       <main className="mx-auto w-full max-w-[1600px] flex-1 px-3 py-5 sm:px-6 lg:px-8">
         {isLoading ? (
