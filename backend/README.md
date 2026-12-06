@@ -3,8 +3,11 @@
 ## Setup
 
 1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env` and add your MongoDB and Cloudinary credentials.
+2. Copy `.env.example` to `.env` and configure MongoDB, Cloudinary, and the admin
+   credentials. `ADMIN_PASSWORD` must contain at least 12 characters, and
+   `JWT_SECRET` must contain at least 32 characters.
 3. Start MongoDB locally or provide a hosted MongoDB connection string.
+4. Set `FRONTEND_URL` to the frontend origin (default: `http://localhost:5173`).
 
 ## Commands
 
@@ -13,3 +16,24 @@
 - `npm start` runs the compiled API.
 
 The API health endpoint is `GET /api/health`.
+
+## Admin API
+
+The admin signs in at the frontend's `/admin/login` page using `ADMIN_EMAIL` and
+`ADMIN_PASSWORD`. The backend stores the session in an HTTP-only cookie and
+protects profile and product endpoints; credentials and Cloudinary API secrets
+must remain in the backend environment.
+
+- `POST /api/admin/auth/login` — authenticate and create the session.
+- `GET /api/admin/auth/me` — read the admin profile.
+- `PATCH /api/admin/auth/profile` — save the admin display name.
+- `POST /api/admin/auth/avatar` — upload the profile image (`image` form field).
+- `POST /api/admin/auth/logout` — clear the session.
+- `GET /api/admin/products` — list products (authenticated).
+- `POST /api/admin/products` — create a product and upload its `image`
+  (authenticated; multipart form).
+
+Profile and product images are uploaded by the API to Cloudinary. The original
+upload is retained there; the returned delivery URL requests automatic format
+and quality (`f_auto,q_auto`) and uses a role-appropriate crop/size. Uploads are
+limited to supported image MIME types and 8 MB.

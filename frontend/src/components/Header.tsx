@@ -1,6 +1,7 @@
 import loginIcon from '../assets/header-icons/login.png'
 import bagIcon from '../assets/header-icons/shopping-bag-cart-icon.png'
 import searchIcon from '../assets/header-icons/search-interface-symbol.png'
+import { Link } from 'react-router-dom'
 
 const topLinks = ['About Us', 'Blog', 'FAQ']
 const categoryLinks = ['Clothing', 'New Arrivals', 'Sales', 'Men', 'Women', "Kid's", 'Brand', 'Shopping']
@@ -28,9 +29,9 @@ export default function Header() {
             </div>
 
             <div className="flex items-center gap-3">
-              <button type="button" aria-label="Account" className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full bg-white">
+              <Link to="/admin/login" aria-label="Admin login" className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full bg-white">
                 <img src={loginIcon} alt="" className="h-[20px] w-[20px] object-contain" />
-              </button>
+              </Link>
               <button type="button" aria-label="Shopping bag" className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full bg-white">
                 <img src={bagIcon} alt="" className="h-[20px] w-[20px] object-contain" />
               </button>

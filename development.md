@@ -42,6 +42,30 @@ The category section uses the three supplied category WebP assets in portrait
 cards with centered labels and item counts. Tailwind utilities handle the card
 grid, image crop, overlays, and responsive layout.
 
+## Admin dashboard
+
+- `frontend/src/pages/AdminLoginPage.tsx` handles the admin sign-in screen.
+- `frontend/src/pages/AdminDashboardPage.tsx` owns the authenticated dashboard
+  shell, greeting/avatar, product list, and tab navigation.
+- `frontend/src/components/admin/ProfileSetupModal.tsx` requests the admin name
+  and profile image after the first login when either is missing.
+- `frontend/src/components/admin/AdminProductForm.tsx` submits validated product
+  details and an image as multipart form data.
+- `frontend/src/lib/admin-api.ts` centralizes the API base URL, cookie-enabled
+  requests, and API error messages.
+- Backend auth and product routes live in
+  `backend/src/routes/admin-auth.routes.ts` and
+  `backend/src/routes/admin-products.routes.ts`. Credentials are read from
+  backend environment variables, and protected routes use the HTTP-only session
+  cookie. Keep admin credentials and Cloudinary secrets out of frontend code.
+- `backend/src/services/cloudinary-image.service.ts` uploads images server-side
+  and requests Cloudinary's automatic delivery format and quality. MongoDB
+  stores the admin profile and product metadata; the browser never receives
+  Cloudinary API credentials.
+- Configure `ADMIN_EMAIL`, `ADMIN_PASSWORD` (at least 12 characters),
+  `JWT_SECRET` (at least 32 characters), `MONGODB_URI`, all three Cloudinary
+  values, and `FRONTEND_URL` in `backend/.env`; see `backend/.env.example`.
+
 ## File ownership and change rules
 
 1. Read the current file and its callers before editing. Treat uncommitted changes
@@ -66,3 +90,5 @@ grid, image crop, overlays, and responsive layout.
 8. Validate the relevant frontend changes with `npm run build` and `npm run lint`
    from `frontend/`. For visual work, also check the target desktop size and a
    narrow mobile viewport.
+9. Keep admin UI styling in Tailwind utilities and admin API/authentication,
+   MongoDB access, and Cloudinary uploads in their respective existing layers.
