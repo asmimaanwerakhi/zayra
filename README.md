@@ -1,0 +1,144 @@
+# Zayra
+
+Zayra is a fashion e-commerce project with a React storefront and an Express API.
+The storefront currently includes a landing page with hero, featured collection,
+and category sections. The admin area supports sign-in, profile setup, and
+product creation with MongoDB and Cloudinary.
+
+## Tech Stack
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router
+- **Backend:** Node.js, Express, TypeScript, Mongoose
+- **Data and media:** MongoDB and Cloudinary
+- **Admin authentication:** Environment-configured credentials and an HTTP-only
+  JWT session cookie
+
+## Requirements
+
+- Node.js 22.12 or newer
+- npm
+- A MongoDB instance (local or hosted)
+- A Cloudinary account
+
+## Getting Started
+
+Install dependencies and configure the backend before starting either
+development server.
+
+### 1. Configure the backend
+
+In PowerShell:
+
+```powershell
+cd backend
+npm install
+Copy-Item .env.example .env
+```
+
+Edit `backend/.env` and set the required values:
+
+| Variable | Description |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string |
+| `ADMIN_EMAIL` | Email used to sign in to the admin area |
+| `ADMIN_PASSWORD` | Admin password; use at least 12 characters |
+| `JWT_SECRET` | A private random secret; use at least 32 characters |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
+
+`PORT` defaults to `5000`, and `FRONTEND_URL` defaults to
+`http://localhost:5173`. Set `FRONTEND_URL` to the origin serving the frontend
+if you use a different port or host. Keep `.env` private and never put backend
+credentials or Cloudinary secrets in frontend code.
+
+### 2. Start the backend
+
+From the `backend` directory:
+
+```powershell
+npm run dev
+```
+
+The API starts on port `5000` by default. Check that it is responding at
+`http://localhost:5000/api/health`.
+
+### 3. Start the frontend
+
+Open a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
+Use the account icon on the right side of the header or visit
+`/admin/login` to sign in.
+
+The frontend API base URL defaults to `http://localhost:5000/api`. To change it,
+set `VITE_API_BASE_URL` in a frontend environment file, for example:
+
+```dotenv
+VITE_API_BASE_URL=http://localhost:5000/api
+```
+
+When changing the frontend origin, update the backend's `FRONTEND_URL` to match.
+
+## Admin Features
+
+- Sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+- Set the admin display name and profile image after the first sign-in.
+- View products and create products with a name, description, category, price,
+  stock quantity, and image.
+- Profile and product records are stored in MongoDB.
+- Images are uploaded by the backend to Cloudinary under `zayra/admin` and
+  `zayra/products`. Delivery URLs request automatic format and quality
+  (`f_auto,q_auto`). Uploads accept JPEG, PNG, or WebP images up to 8 MB.
+
+The backend exposes the following admin endpoints:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/admin/auth/login` | Sign in and create a session |
+| `GET` | `/api/admin/auth/me` | Read the current admin profile |
+| `PATCH` | `/api/admin/auth/profile` | Save the admin display name |
+| `POST` | `/api/admin/auth/avatar` | Upload the profile image |
+| `POST` | `/api/admin/auth/logout` | End the admin session |
+| `GET` | `/api/admin/products` | List products (authenticated) |
+| `POST` | `/api/admin/products` | Create a product (authenticated) |
+
+## Useful Commands
+
+Run these commands from their respective package directories:
+
+| Directory | Command | Purpose |
+| --- | --- | --- |
+| `frontend` | `npm run build` | Type-check and create a production build |
+| `frontend` | `npm run lint` | Run ESLint |
+| `frontend` | `npm run preview` | Preview the production build |
+| `backend` | `npm run build` | Type-check and compile to `backend/dist` |
+| `backend` | `npm start` | Run the compiled API |
+
+## Project Structure
+
+```text
+backend/
+  src/
+    config/       Environment, database, and Cloudinary configuration
+    middleware/   Admin authentication and image-upload handling
+    models/       MongoDB models
+    routes/       Health, admin auth, and product API routes
+    services/     Cloudinary image upload service
+frontend/
+  src/
+    components/   Shared and page-section components
+    pages/        Landing page and admin pages
+    lib/          Admin API client
+development.md   Development conventions and implementation notes
+```
+
+For component ownership, styling rules, and implementation notes, see
+[development.md](./development.md). Backend-specific setup and endpoint details
+are also documented in [backend/README.md](./backend/README.md).
