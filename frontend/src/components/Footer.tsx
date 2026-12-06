@@ -78,7 +78,12 @@ export default function Footer() {
 
         <div className="flex items-center justify-between border-t border-[#e4e6e8] pt-5 text-[10px] text-[#313650]">
           <p>Copyright @ 2025 Zayra All Rights Reserved.</p>
-          <a href="#" className="transition hover:text-black">Privacy Policy</a>
+          <Link
+            className="transition hover:text-black"
+            to="/privacy-policy"
+          >
+            Privacy Policy
+          </Link>
         </div>
       </div>
     </footer>

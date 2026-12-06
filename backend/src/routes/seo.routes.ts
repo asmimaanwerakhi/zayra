@@ -68,6 +68,7 @@ seoRouter.get("/sitemap.xml", async (_request, response) => {
     `<url><loc>${escapeXml(siteUrl)}/about-us</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${escapeXml(siteUrl)}/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
+    `<url><loc>${escapeXml(siteUrl)}/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>`,
     ...productEntries,
     "</urlset>",
   ].join("");

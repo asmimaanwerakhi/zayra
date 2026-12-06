@@ -17,6 +17,9 @@ The landing page is composed in layers:
 - `frontend/src/pages/ContactPage.tsx` owns the responsive `/contact` page and
   sends validated enquiries to the backend contact endpoint. Direct contact
   links and public contact details remain marked unpublished until verified.
+- `frontend/src/pages/PrivacyPolicyPage.tsx` documents the current contact-form,
+  admin-cookie, image-provider, database, and checkout behavior in a responsive
+  privacy-policy page.
 - `frontend/src/components/hero-section.tsx` owns only the landing-page hero.
 - `frontend/src/components/category-section.tsx` owns the category cards below
   the hero.
@@ -105,9 +108,10 @@ behavior inside the section component; do not add a page-wide loading overlay.
   landing page adds WebSite structured data; the product page adds Product/Offer
   JSON-LD from its loaded product data. Admin routes are marked `noindex`.
 - `backend/src/routes/seo.routes.ts` serves `/sitemap.xml` with the homepage,
-  `/about-us`, `/contact`, and `/faq`, plus active product slugs (including legacy
-  `product-<id>` slugs) and image URLs. `/robots.txt` disallows admin/API paths
-  and references the sitemap. Draft products are excluded.
+  `/about-us`, `/contact`, `/faq`, and `/privacy-policy`, plus active product
+  slugs (including legacy `product-<id>` slugs) and image URLs. `/robots.txt`
+  disallows admin/API paths and references the sitemap. Draft products are
+  excluded.
 - `backend/src/routes/contact.routes.ts` validates and rate-limits contact
   messages, rejects submissions with the honeypot field filled, and emails
   accepted messages using the configured SMTP service. The endpoint returns an
@@ -120,6 +124,9 @@ behavior inside the section component; do not add a page-wide loading overlay.
 - The FAQ answers are based on storefront capabilities and currently published
   product details. Delivery, payment, returns, refunds, and official support
   channels remain marked as unpublished until verified information is provided.
+- The privacy-policy page describes the current implementation rather than
+  claiming compliance with a particular privacy law. Revisit its text when
+  checkout, analytics, providers, or retention settings change.
 - The Vite development server proxies `/sitemap.xml` and `/robots.txt` to the
   backend. For production, set backend `FRONTEND_URL` and frontend
   `VITE_SITE_URL` to the public storefront origin, then route the storefront's

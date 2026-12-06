@@ -7,6 +7,7 @@ import ContactPage from './pages/ContactPage'
 import FAQPage from './pages/FAQPage'
 import LandingPage from './pages/LandingPage'
 import ProductPage from './pages/ProductPage'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 
 function AdminRouteSeo() {
   const { pathname } = useLocation()
@@ -31,6 +32,7 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/faq" element={<FAQPage />} />
         <Route path="/product/:slug" element={<ProductPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/admin/*" element={<AdminDashboardPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

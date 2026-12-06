@@ -231,13 +231,13 @@ export default function Header() {
             </nav>
 
             <div className="mt-7 border-t border-stone-200 pt-4">
-              <a
+              <Link
                 className="text-sm text-neutral-600 transition hover:text-neutral-950"
-                href="#"
                 onClick={closeMenu}
+                to="/privacy-policy"
               >
                 Privacy Policy
-              </a>
+              </Link>
             </div>
           </div>
         </div>

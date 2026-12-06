@@ -411,7 +411,14 @@ export default function ContactPage() {
               </button>
               <p className="text-xs leading-5 text-neutral-500">
                 Your details will be used to respond to this message. We do not
-                store form submissions in the storefront database.
+                store form submissions in the storefront database. Read our{' '}
+                <Link
+                  className="underline underline-offset-2"
+                  to="/privacy-policy"
+                >
+                  Privacy Policy
+                </Link>
+                .
               </p>
             </form>
 
