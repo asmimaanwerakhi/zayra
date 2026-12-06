@@ -75,8 +75,9 @@ npm run dev
 ```
 
 Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
-Use the account icon on the right side of the header or visit
-`/about-us` to read about the brand, and `/admin/login` to sign in.
+Visit `/about-us` to read about the brand or `/faq` for storefront questions.
+Use the account icon on the right side of the header or visit `/admin/login`
+to sign in.
 
 The frontend API base URL defaults to `http://localhost:5000/api`. To change it,
 set `VITE_API_BASE_URL` in a frontend environment file, for example:

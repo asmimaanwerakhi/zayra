@@ -3,6 +3,7 @@ import SeoHead from './components/SeoHead'
 import AboutUsPage from './pages/AboutUsPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import AdminLoginPage from './pages/AdminLoginPage'
+import FAQPage from './pages/FAQPage'
 import LandingPage from './pages/LandingPage'
 import ProductPage from './pages/ProductPage'
 
@@ -26,6 +27,7 @@ function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/about-us" element={<AboutUsPage />} />
+        <Route path="/faq" element={<FAQPage />} />
         <Route path="/product/:slug" element={<ProductPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/admin/*" element={<AdminDashboardPage />} />

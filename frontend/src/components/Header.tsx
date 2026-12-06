@@ -54,12 +54,12 @@ export default function Header() {
         >
           <div className="hidden items-center gap-6 md:flex lg:gap-8">
             {topLinks.map((link) => (
-              link === 'About Us' ? (
+              link === 'About Us' || link === 'FAQ' ? (
                 <Link
                   className="text-[12px] font-medium hover:text-black"
                   key={link}
                   onClick={closeMenu}
-                  to="/about-us"
+                  to={link === 'About Us' ? '/about-us' : '/faq'}
                 >
                   {link}
                 </Link>
@@ -168,11 +168,11 @@ export default function Header() {
                   <ul className="mt-3 space-y-2.5">
                     {column.links.map((link) => (
                       <li key={link}>
-                        {link === 'About Zayra' ? (
+                        {link === 'About Zayra' || link === 'FAQs' ? (
                           <Link
                             className="text-sm text-neutral-600 transition hover:text-neutral-950"
                             onClick={closeMenu}
-                            to="/about-us"
+                            to={link === 'About Zayra' ? '/about-us' : '/faq'}
                           >
                             {link}
                           </Link>
