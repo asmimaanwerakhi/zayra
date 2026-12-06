@@ -77,6 +77,9 @@ npm run dev
 Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
 Visit `/about-us` to read about the brand, `/faq` for storefront questions,
 `/contact` to send a message, or `/privacy-policy` to review data practices.
+The Help Center, Support Team, and Community pages are available from the
+header menu and footer. Company, Leadership, Press, and Careers pages are also
+available from the footer.
 Use the account icon on the right side of the header or visit `/admin/login`
 to sign in.
 
@@ -94,9 +97,11 @@ When changing the frontend origin, update the backend's `FRONTEND_URL` to match.
 The storefront has default metadata plus route-specific titles, descriptions,
 canonical URLs, Open Graph/Twitter tags, and structured data for products and
 FAQs. Admin routes are marked `noindex`. The backend serves a live
-`/sitemap.xml` containing the homepage, public About, Contact, FAQ, and Privacy
-Policy pages, and active products; `/robots.txt` disallows admin and API paths.
-Product sitemap entries include their image URLs.
+`/sitemap.xml` containing the homepage, Company, Leadership, Press, Careers,
+About, Help Center, Support Team, Community, Contact, FAQ, and Privacy Policy
+pages, plus active products.
+`/robots.txt` disallows admin and API paths. Product sitemap entries include
+their image URLs.
 
 For production, set `FRONTEND_URL` in the backend environment and
 `VITE_SITE_URL` in the frontend build environment to the public storefront

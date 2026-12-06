@@ -17,6 +17,19 @@ export const footerColumns = [
   },
 ]
 
+export const footerLinkRoutes: Record<string, string> = {
+  Company: '/company',
+  Leadership: '/leadership',
+  Press: '/press',
+  Careers: '/careers',
+  'Help Center': '/help-center',
+  'Support Team': '/support-team',
+  Community: '/community',
+  FAQs: '/faq',
+  'About Zayra': '/about-us',
+  Contact: '/contact',
+}
+
 export const socialLinks = [
   { name: 'Facebook', icon: '/Social-icon/facebook.png' },
   { name: 'Instagram', icon: '/Social-icon/instagram.png' },

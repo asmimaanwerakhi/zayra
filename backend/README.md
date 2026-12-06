@@ -23,10 +23,12 @@ and edited products receive a URL-safe slug based on their name and SKU; legacy
 products without a slug can be reached with `product-<id>`.
 `GET /api/products/:slug/recommended` returns up to three other active products
 for the product detail page.
-`GET /sitemap.xml` lists the storefront, the public `/about-us`, `/contact`,
-`/faq`, and `/privacy-policy` pages, and active product pages, including product
-image URLs. `GET /robots.txt` disallows admin and API paths and points crawlers
-to the sitemap. Both use `FRONTEND_URL` for the public storefront origin.
+`GET /sitemap.xml` lists the storefront, the public `/company`, `/leadership`,
+`/press`, `/careers`, `/about-us`, `/contact`, `/help-center`, `/support-team`,
+`/community`, `/faq`, and `/privacy-policy` pages, and active product pages,
+including product image URLs.
+`GET /robots.txt` disallows admin and API paths and points crawlers to the
+sitemap. Both use `FRONTEND_URL` for the public storefront origin.
 `POST /api/contact` sends validated storefront enquiries to the configured
 support mailbox.
 

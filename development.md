@@ -20,6 +20,14 @@ The landing page is composed in layers:
 - `frontend/src/pages/PrivacyPolicyPage.tsx` documents the current contact-form,
   admin-cookie, image-provider, database, and checkout behavior in a responsive
   privacy-policy page.
+- `frontend/src/pages/HelpCenterPage.tsx`, `SupportTeamPage.tsx`, and
+  `CommunityPage.tsx` provide the public help hub, support information, and
+  community/style page. They link to confirmed FAQ/contact/storefront
+  functionality without inventing team members or social channels.
+- `frontend/src/pages/CompanyPage.tsx`, `LeadershipPage.tsx`, `PressPage.tsx`,
+  and `CareersPage.tsx` provide company information, leadership status, press
+  facts, and current hiring status without inventing legal details, people,
+  media contacts, or job openings.
 - `frontend/src/components/hero-section.tsx` owns only the landing-page hero.
 - `frontend/src/components/category-section.tsx` owns the category cards below
   the hero.
@@ -108,10 +116,10 @@ behavior inside the section component; do not add a page-wide loading overlay.
   landing page adds WebSite structured data; the product page adds Product/Offer
   JSON-LD from its loaded product data. Admin routes are marked `noindex`.
 - `backend/src/routes/seo.routes.ts` serves `/sitemap.xml` with the homepage,
-  `/about-us`, `/contact`, `/faq`, and `/privacy-policy`, plus active product
-  slugs (including legacy `product-<id>` slugs) and image URLs. `/robots.txt`
-  disallows admin/API paths and references the sitemap. Draft products are
-  excluded.
+  `/about-us`, `/help-center`, `/support-team`, `/community`, `/contact`,
+  `/faq`, and `/privacy-policy`, plus active product slugs (including legacy
+  `product-<id>` slugs) and image URLs. `/robots.txt` disallows admin/API paths
+  and references the sitemap. Draft products are excluded.
 - `backend/src/routes/contact.routes.ts` validates and rate-limits contact
   messages, rejects submissions with the honeypot field filled, and emails
   accepted messages using the configured SMTP service. The endpoint returns an

@@ -4,7 +4,11 @@ import { Link } from 'react-router-dom'
 import loginIcon from '../assets/header-icons/login.png'
 import bagIcon from '../assets/header-icons/shopping-bag-cart-icon.png'
 import searchIcon from '../assets/header-icons/search-interface-symbol.png'
-import { footerColumns, socialLinks } from '../lib/site-navigation'
+import {
+  footerColumns,
+  footerLinkRoutes,
+  socialLinks,
+} from '../lib/site-navigation'
 
 const topLinks = ['About Us', 'Contact', 'Blog', 'FAQ']
 const categoryLinks = [
@@ -172,21 +176,15 @@ export default function Header() {
                     {column.title}
                   </h2>
                   <ul className="mt-3 space-y-2.5">
-                    {column.links.map((link) => (
-                      <li key={link}>
-                        {link === 'About Zayra' ||
-                        link === 'FAQs' ||
-                        link === 'Contact' ? (
+                    {column.links.map((link) => {
+                      const route = footerLinkRoutes[link]
+                      return (
+                        <li key={link}>
+                          {route ? (
                           <Link
                             className="text-sm text-neutral-600 transition hover:text-neutral-950"
                             onClick={closeMenu}
-                            to={
-                              link === 'About Zayra'
-                                ? '/about-us'
-                                : link === 'Contact'
-                                  ? '/contact'
-                                  : '/faq'
-                            }
+                            to={route}
                           >
                             {link}
                           </Link>
@@ -199,8 +197,9 @@ export default function Header() {
                             {link}
                           </a>
                         )}
-                      </li>
-                    ))}
+                        </li>
+                      )
+                    })}
                   </ul>
                 </section>
               ))}

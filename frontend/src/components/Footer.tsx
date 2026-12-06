@@ -1,5 +1,9 @@
 import { Link } from 'react-router-dom'
-import { footerColumns, socialLinks } from '../lib/site-navigation'
+import {
+  footerColumns,
+  footerLinkRoutes,
+  socialLinks,
+} from '../lib/site-navigation'
 
 export default function Footer() {
   return (
@@ -44,20 +48,14 @@ export default function Footer() {
             <div key={column.title}>
               <h3 className="text-[12px] font-bold">{column.title}</h3>
               <ul className="mt-4 space-y-[10px]">
-                {column.links.map((link) => (
-                  <li key={link}>
-                    {link === 'About Zayra' ||
-                    link === 'FAQs' ||
-                    link === 'Contact' ? (
+                {column.links.map((link) => {
+                  const route = footerLinkRoutes[link]
+                  return (
+                    <li key={link}>
+                      {route ? (
                       <Link
                         className="text-[11px] text-[#313650] transition hover:text-black"
-                        to={
-                          link === 'About Zayra'
-                            ? '/about-us'
-                            : link === 'Contact'
-                              ? '/contact'
-                              : '/faq'
-                        }
+                        to={route}
                       >
                         {link}
                       </Link>
@@ -69,8 +67,9 @@ export default function Footer() {
                         {link}
                       </a>
                     )}
-                  </li>
-                ))}
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           ))}
