@@ -19,18 +19,6 @@ import heroImage from '../assets/fashion_jackets_showcase_1200x750.webp'
 import processImage from '../assets/cream_jacket_full_bleed_1200x750.webp'
 import { getSiteUrl } from '../lib/seo'
 
-const revealSectionIds = [
-  'hero',
-  'story',
-  'collections',
-  'values',
-  'process',
-  'team',
-  'trust',
-  'contact',
-  'cta',
-] as const
-
 const productCategories = [
   {
     title: 'Shirts & overshirts',
@@ -98,10 +86,8 @@ export default function AboutUsPage() {
   const mainRef = useRef<HTMLElement>(null)
   const supportsIntersectionObserver =
     typeof IntersectionObserver !== 'undefined'
-  const [visibleSections, setVisibleSections] = useState<Set<string>>(() =>
-    supportsIntersectionObserver
-      ? new Set()
-      : new Set<string>(revealSectionIds),
+  const [visibleSections, setVisibleSections] = useState<Set<string>>(
+    () => new Set(),
   )
 
   useEffect(() => {
@@ -128,11 +114,21 @@ export default function AboutUsPage() {
     return () => observer.disconnect()
   }, [supportsIntersectionObserver])
 
-  function revealClass(sectionId: string): string {
+  function revealClass(
+    sectionId: string,
+    direction: 'up' | 'top' | 'right' = 'up',
+  ): string {
+    const hiddenTransform =
+      direction === 'top'
+        ? '-translate-y-6'
+        : direction === 'right'
+          ? 'translate-x-8'
+          : 'translate-y-6'
+
     return `transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
-      visibleSections.has(sectionId)
-        ? 'translate-y-0 opacity-100'
-        : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100'
+      !supportsIntersectionObserver || visibleSections.has(sectionId)
+        ? 'translate-x-0 translate-y-0 opacity-100'
+        : `${hiddenTransform} opacity-0 motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100`
     }`
   }
 
@@ -152,10 +148,12 @@ export default function AboutUsPage() {
       <main className="flex-1 pb-16" ref={mainRef}>
         <section
           aria-labelledby="about-title"
-          className={`mx-auto mt-8 grid w-full max-w-[1600px] grid-cols-1 gap-4 px-4 sm:px-6 md:grid-cols-2 md:gap-5 md:px-9 ${revealClass('hero')}`}
-          data-about-reveal="hero"
+          className="mx-auto mt-8 grid w-full max-w-[1600px] grid-cols-1 gap-4 px-4 sm:px-6 md:grid-cols-2 md:gap-5 md:px-9"
         >
-          <div className="flex min-h-[420px] flex-col items-start justify-center rounded-[28px] bg-white p-7 sm:min-h-[500px] sm:p-10 lg:p-14">
+          <div
+            className={`flex min-h-[420px] flex-col items-start justify-center rounded-[28px] bg-white p-7 sm:min-h-[500px] sm:p-10 lg:p-14 ${revealClass('hero-content', 'top')}`}
+            data-about-reveal="hero-content"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
               About Zayra
             </p>
@@ -183,7 +181,10 @@ export default function AboutUsPage() {
               <span className="mx-2">·</span> Seasonal layers
             </p>
           </div>
-          <div className="min-h-[320px] overflow-hidden rounded-[28px] bg-neutral-200 sm:min-h-[440px] md:min-h-[500px]">
+          <div
+            className={`min-h-[320px] overflow-hidden rounded-[28px] bg-neutral-200 ${revealClass('hero-image', 'right')} sm:min-h-[440px] md:min-h-[500px]`}
+            data-about-reveal="hero-image"
+          >
             <img
               alt="Neutral-toned jackets arranged on a clothing rail"
               className="h-full min-h-[320px] w-full object-cover sm:min-h-[440px] md:min-h-[500px]"
@@ -198,7 +199,10 @@ export default function AboutUsPage() {
           className={`mx-auto mt-20 grid w-full max-w-[1360px] grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-16 md:px-9 ${revealClass('story')}`}
           data-about-reveal="story"
         >
-          <div>
+          <div
+            className={revealClass('story-heading')}
+            data-about-reveal="story-heading"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
               The idea behind Zayra
             </p>
@@ -209,7 +213,10 @@ export default function AboutUsPage() {
               Getting dressed should feel simple.
             </h2>
           </div>
-          <div className="space-y-4 text-sm leading-7 text-neutral-600 sm:text-base">
+          <div
+            className={`space-y-4 text-sm leading-7 text-neutral-600 sm:text-base ${revealClass('story-copy')}`}
+            data-about-reveal="story-copy"
+          >
             <p>
               At Zayra, the idea is straightforward: bring together modern,
               easy-to-wear clothing and make the choice feel clearer. The
@@ -230,7 +237,10 @@ export default function AboutUsPage() {
           className={`mx-auto mt-20 w-full max-w-[1600px] px-4 sm:px-6 md:px-9 ${revealClass('collections')}`}
           data-about-reveal="collections"
         >
-          <header className="mb-8 max-w-2xl">
+          <header
+            className={`mb-8 max-w-2xl ${revealClass('collections-heading')}`}
+            data-about-reveal="collections-heading"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
               What you will find
             </p>
@@ -242,9 +252,10 @@ export default function AboutUsPage() {
             </h2>
           </header>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-            {productCategories.map((category) => (
+            {productCategories.map((category, index) => (
               <article
-                className="overflow-hidden rounded-[24px] bg-white"
+                className={`overflow-hidden rounded-[24px] bg-white ${revealClass(`collection-card-${index}`)}`}
+                data-about-reveal={`collection-card-${index}`}
                 key={category.title}
               >
                 <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
@@ -271,7 +282,10 @@ export default function AboutUsPage() {
           className={`mx-auto mt-20 w-full max-w-[1600px] px-4 sm:px-6 md:px-9 ${revealClass('values')}`}
           data-about-reveal="values"
         >
-          <header className="mb-8 text-center">
+          <header
+            className={`mb-8 text-center ${revealClass('values-heading')}`}
+            data-about-reveal="values-heading"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
               What guides us
             </p>
@@ -283,11 +297,12 @@ export default function AboutUsPage() {
             </h2>
           </header>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {brandValues.map((value) => {
+            {brandValues.map((value, index) => {
               const Icon = value.icon
               return (
                 <article
-                  className="rounded-[24px] bg-white p-6 sm:p-8"
+                  className={`rounded-[24px] bg-white p-6 sm:p-8 ${revealClass(`value-card-${index}`)}`}
+                  data-about-reveal={`value-card-${index}`}
                   key={value.title}
                 >
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-neutral-100">
@@ -308,7 +323,10 @@ export default function AboutUsPage() {
           className={`mx-auto mt-20 grid w-full max-w-[1600px] grid-cols-1 gap-5 px-4 sm:px-6 md:grid-cols-2 md:px-9 ${revealClass('process')}`}
           data-about-reveal="process"
         >
-          <div className="overflow-hidden rounded-[28px] bg-neutral-200">
+          <div
+            className={`overflow-hidden rounded-[28px] bg-neutral-200 ${revealClass('process-image')}`}
+            data-about-reveal="process-image"
+          >
             <img
               alt="Close view of a textured cream jacket"
               className="h-full min-h-[300px] w-full object-cover sm:min-h-[420px]"
@@ -316,7 +334,10 @@ export default function AboutUsPage() {
               src={processImage}
             />
           </div>
-          <div className="flex flex-col justify-center rounded-[28px] bg-white p-7 sm:p-10 lg:p-12">
+          <div
+            className={`flex flex-col justify-center rounded-[28px] bg-white p-7 sm:p-10 lg:p-12 ${revealClass('process-content')}`}
+            data-about-reveal="process-content"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
               Before you choose
             </p>
@@ -337,7 +358,11 @@ export default function AboutUsPage() {
                 ['02', 'Check its options', 'Confirm the size and color available.'],
                 ['03', 'Review the details', 'Read any fit, fabric, or care notes.'],
               ].map(([number, title, description]) => (
-                <li className="flex gap-4" key={number}>
+                <li
+                  className={`flex gap-4 ${revealClass(`process-step-${number}`)}`}
+                  data-about-reveal={`process-step-${number}`}
+                  key={number}
+                >
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-neutral-100 text-xs font-semibold">
                     {number}
                   </span>
@@ -359,10 +384,16 @@ export default function AboutUsPage() {
           data-about-reveal="team"
         >
           <div className="rounded-[28px] border border-stone-200 bg-[#eeeae5] p-7 sm:p-10 md:flex md:items-center md:gap-10">
-            <span className="mb-5 grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white md:mb-0">
+            <span
+              className={`mb-5 grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white md:mb-0 ${revealClass('team-icon')}`}
+              data-about-reveal="team-icon"
+            >
               <UsersRound aria-hidden="true" size={24} strokeWidth={1.6} />
             </span>
-            <div>
+            <div
+              className={revealClass('team-copy')}
+              data-about-reveal="team-copy"
+            >
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
                 The people behind the brand
               </p>
@@ -387,7 +418,10 @@ export default function AboutUsPage() {
           className={`mx-auto mt-20 w-full max-w-[1600px] px-4 sm:px-6 md:px-9 ${revealClass('trust')}`}
           data-about-reveal="trust"
         >
-          <header className="mb-8 max-w-2xl">
+          <header
+            className={`mb-8 max-w-2xl ${revealClass('trust-heading')}`}
+            data-about-reveal="trust-heading"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
               Important shopping information
             </p>
@@ -403,11 +437,12 @@ export default function AboutUsPage() {
             </p>
           </header>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {trustDetails.map((detail) => {
+            {trustDetails.map((detail, index) => {
               const Icon = detail.icon
               return (
                 <article
-                  className="rounded-[24px] bg-white p-6"
+                  className={`rounded-[24px] bg-white p-6 ${revealClass(`trust-card-${index}`)}`}
+                  data-about-reveal={`trust-card-${index}`}
                   key={detail.title}
                 >
                   <Icon
@@ -434,7 +469,10 @@ export default function AboutUsPage() {
           data-about-reveal="contact"
         >
           <div className="rounded-[24px] border border-stone-200 px-6 py-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-8">
-            <div>
+            <div
+              className={revealClass('contact-copy')}
+              data-about-reveal="contact-copy"
+            >
               <h2 className="text-lg font-semibold" id="contact-title">
                 Contact & social channels
               </h2>
@@ -444,7 +482,10 @@ export default function AboutUsPage() {
                 contact details here when they are available.
               </p>
             </div>
-            <span className="mt-4 inline-flex shrink-0 items-center gap-2 text-xs font-medium text-neutral-500 sm:mt-0">
+            <span
+              className={`mt-4 inline-flex shrink-0 items-center gap-2 text-xs font-medium text-neutral-500 sm:mt-0 ${revealClass('contact-status')}`}
+              data-about-reveal="contact-status"
+            >
               <ShoppingBag aria-hidden="true" size={16} />
               Checkout is not connected yet
             </span>
@@ -457,7 +498,10 @@ export default function AboutUsPage() {
           data-about-reveal="cta"
         >
           <div className="flex flex-col items-start justify-between gap-6 rounded-[28px] bg-neutral-950 px-7 py-9 text-white sm:flex-row sm:items-center sm:px-10 sm:py-12">
-            <div>
+            <div
+              className={revealClass('cta-copy')}
+              data-about-reveal="cta-copy"
+            >
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/60">
                 Find your next favorite
               </p>
@@ -469,7 +513,8 @@ export default function AboutUsPage() {
               </h2>
             </div>
             <a
-              className="inline-flex h-11 items-center gap-3 rounded-full bg-white px-6 text-sm font-medium text-neutral-950 transition hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className={`inline-flex h-11 items-center gap-3 rounded-full bg-white px-6 text-sm font-medium text-neutral-950 transition hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${revealClass('cta-link')}`}
+              data-about-reveal="cta-link"
               href="/#product-section-title"
             >
               Shop new arrivals
@@ -478,7 +523,12 @@ export default function AboutUsPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <div
+        className={revealClass('footer')}
+        data-about-reveal="footer"
+      >
+        <Footer />
+      </div>
     </div>
   )
 }
